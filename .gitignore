@@ -1,0 +1,11 @@
+.env
+.env.local
+.DS_Store
+node_modules/
+vendor/
+*.log
+.idea/
+.vscode/
+/public/assets/uploads/profiles/
+/public/uploads/
+/public/assets/img/user_*.jpg
