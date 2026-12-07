@@ -5,7 +5,7 @@ require_once __DIR__ . '/env_loader.php';
 
 $servername = $_ENV['DB_HOST'] ?? "localhost";
 $username   = $_ENV['DB_USER'] ?? "root";
-$password   = $_ENV['DB_PASS'] ?? "admin";
+$password   = $_ENV['DB_PASS'] ?? "";
 $dbname     = $_ENV['DB_NAME'] ?? "hustle1";
 
 $conn = new mysqli($servername, $username, $password, $dbname);

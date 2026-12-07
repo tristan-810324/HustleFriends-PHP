@@ -9,6 +9,7 @@ use PHPMailer\PHPMailer\Exception;
 require __DIR__ . '/../PHPMailer/src/Exception.php';
 require __DIR__ . '/../PHPMailer/src/PHPMailer.php';
 require __DIR__ . '/../PHPMailer/src/SMTP.php';
+require_once __DIR__ . '/../config/smtp.php';
 
 $error_message = '';
 $success_message = '';
@@ -34,15 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if ($update->execute()) {
             $mail = new PHPMailer(true);
             try {
-                $mail->isSMTP();
-                $mail->Host = 'smtp.gmail.com';
-                $mail->SMTPAuth = true;
-                $mail->Username = 'tristanivanbautista81@gmail.com'; 
-                $mail->Password = 'loikpimgzrqoxbkm'; 
-                $mail->SMTPSecure = 'tls';
-                $mail->Port = 587;
+                configure_hustle_smtp($mail);
 
-                $mail->setFrom('no-reply@hustlefriends.com', 'Hustle Friends Co.');
+                $mail->setFrom($_ENV['SMTP_FROM_EMAIL'], 'Hustle Friends Co.');
                 $mail->addAddress($email, $user['username']);
 
                 $mail->isHTML(true);

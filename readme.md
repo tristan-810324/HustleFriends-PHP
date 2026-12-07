@@ -18,6 +18,10 @@ My technical Growth 💡
 
 this solo project shows my ability to build complete web applications. I designed the database with strict locks to prevent stock conflicts, integrated the PayMongo payment gateway using secure payloads, and created the dark-mode UI/UX design. This project helped me master how to combine complex backend logic with clean, user-friendly frontend design.
 
+## Local configuration
+
+Copy `.env.example` to `.env` and set the database, SMTP, and PayMongo values for your environment. Keep `.env` private; it is excluded from Git. PayMongo keys and SMTP credentials are read from environment variables, not PHP source files.
+
 ⚠️ DISCLAIMER:
 
 This project is for academic purposes only. Hustle Friends Co. and the branding materials used in our research are properties of their respective owners. This is a student prototype and does not represent a commercially deployed application.

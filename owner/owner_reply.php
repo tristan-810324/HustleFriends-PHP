@@ -10,6 +10,7 @@ use PHPMailer\PHPMailer\Exception;
 require __DIR__ . '/../PHPMailer/src/Exception.php';
 require __DIR__ . '/../PHPMailer/src/PHPMailer.php';
 require __DIR__ . '/../PHPMailer/src/SMTP.php';
+require_once __DIR__ . '/../config/smtp.php';
 
 // Security Check - Owner Only
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'owner') {
@@ -60,17 +61,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_reply'])) {
     if (!empty($reply_body)) {
         $mail = new PHPMailer(true);
         try {
-            // Gmail SMTP Authentication Setup
-            $mail->isSMTP();
-            $mail->Host = 'smtp.gmail.com';
-            $mail->SMTPAuth = true;
-            $mail->Username = 'tristanivanbautista81@gmail.com'; 
-            $mail->Password = 'loikpimgzrqoxbkm'; 
-            $mail->SMTPSecure = 'tls';
-            $mail->Port = 587;
+            configure_hustle_smtp($mail);
 
             // Email Layout Routing Settings
-            $mail->setFrom('no-reply@hustlefriends.com', 'Hustle Friends Co.');
+            $mail->setFrom($_ENV['SMTP_FROM_EMAIL'], 'Hustle Friends Co.');
             $mail->addAddress($to_email, $inquiry['name']);
 
             // EMBEDDING IMAGE DATA (Saves from Dark Mode invisible rendering issue)

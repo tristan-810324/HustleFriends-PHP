@@ -35,17 +35,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     require __DIR__ . '/../PHPMailer/src/Exception.php';
                     require __DIR__ . '/../PHPMailer/src/PHPMailer.php';
                     require __DIR__ . '/../PHPMailer/src/SMTP.php';
+                    require_once __DIR__ . '/../config/smtp.php';
                     
                     $mail = new PHPMailer\PHPMailer\PHPMailer(true);
                     try {
-                        $mail->isSMTP();
-                        $mail->Host = 'smtp.gmail.com';
-                        $mail->SMTPAuth = true;
-                        $mail->Username = 'tristanivanbautista81@gmail.com';
-                        $mail->Password = 'loikpimgzrqoxbkm';
-                        $mail->SMTPSecure = 'tls';
-                        $mail->Port = 587;
-                        $mail->setFrom('no-reply@hustlefriends.com', 'Hustle Friends Co.');
+                        configure_hustle_smtp($mail);
+                        $mail->setFrom($_ENV['SMTP_FROM_EMAIL'], 'Hustle Friends Co.');
                         $mail->addAddress($user['email'], $user['username']);
                         $mail->isHTML(true);
                         $mail->Subject = 'Verify your Account';
@@ -56,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <p>This code expires in 10 minutes.</p>";
                         $mail->send();
                     } catch (Exception $e) {
-                        // Email failed, pero continue sa alert para makita pa rin ang OTP kung may error sa SMTP
+                        error_log('Login OTP email failed.');
                     }
 
                     $_SESSION['pending_email'] = $user['email']; 
