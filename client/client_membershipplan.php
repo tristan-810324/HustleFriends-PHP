@@ -39,88 +39,6 @@ if ($query_plans) {
 }
 
 // ==========================================
-// PAYMONGO SUCCESS REDIRECT LOGIC (SAVING TO DATABASE)
-// ==========================================
-$alert_trigger = null;
-if (isset($_GET['status']) && $_GET['status'] == 'success' && isset($_GET['plan_id'])) {
-    $pid = $_GET['plan_id'];
-    
-    foreach($membership_plans as $p) {
-        if($p['id'] == $pid) {
-            $plan_name = $p['name'];
-            $sessions = $p['sessions'];
-            $price = $p['price']; // Kinuha para sa owner notification
-            
-            // Calculate Expiry Date based sa duration
-            if ($p['duration'] === 'Valid for 3 Months') {
-                $expiry_date = date('Y-m-d', strtotime('+3 months'));
-            } elseif ($p['duration'] === 'Valid for 1 Year') {
-                $expiry_date = date('Y-m-d', strtotime('+1 year'));
-            } else {
-                $expiry_date = date('Y-m-d', strtotime('+2 years'));
-            }
-
-            // INSERT SA DATABASE para hindi mawala kapag nag logout
-            $stmt = $conn->prepare("INSERT INTO user_memberships (user_id, plan_id, plan_name, sessions_left, total_sessions, expiry_date, status) VALUES (?, ?, ?, ?, ?, ?, 'Active')");
-            $stmt->bind_param("issiis", $user_id, $pid, $plan_name, $sessions, $sessions, $expiry_date);
-            
-            if ($stmt->execute()) {
-                $alert_trigger = 'success';
-                
-                // ================== NOTIFICATION FOR MEMBERSHIP (CLIENT) ==================
-                $notif_stmt = $conn->prepare("INSERT INTO notifications (user_id, type, title, message) VALUES (?, 'membership', ?, ?)");
-                $title = "VIP Membership Activated";
-                $message = "Successfully purchased " . $plan_name . ". You now have " . $sessions . " sessions. Enjoy priority booking!";
-                $notif_stmt->bind_param("iss", $user_id, $title, $message);
-                $notif_stmt->execute();
-                $notif_stmt->close();
-                // ========================================================
-
-                // ================== IDINAGDAG: NOTIFICATION FOR OWNER ==================
-                $owner_query = $conn->query("SELECT id FROM users WHERE role = 'owner'");
-                if ($owner_query && $owner_query->num_rows > 0) {
-                    $owner_title = "New VIP Subscriber";
-                    $owner_msg = "Client " . strtoupper($username) . " just purchased the " . strtoupper($plan_name) . " (₱" . number_format($price, 2) . ").";
-                    
-                    $notif_owner = $conn->prepare("INSERT INTO notifications (user_id, type, title, message) VALUES (?, 'sales', ?, ?)");
-                    if ($notif_owner) {
-                        while ($owner = $owner_query->fetch_assoc()) {
-                            $owner_id = $owner['id'];
-                            $notif_owner->bind_param("iss", $owner_id, $owner_title, $owner_msg);
-                            $notif_owner->execute();
-                        }
-                        $notif_owner->close();
-                    }
-                }
-                // =======================================================================
-
-                // ================== LOG ACTIVITY ==================
-                $action_type = "Membership Purchased";
-                $log_details = "Successfully acquired the " . $plan_name . " package containing " . $sessions . " sessions.";
-                $role = $_SESSION['role'];
-                
-                $log_stmt = $conn->prepare("INSERT INTO activity_logs (user_id, username, role, action_type, details) VALUES (?, ?, ?, ?, ?)");
-                if ($log_stmt) {
-                    $log_stmt->bind_param("issss", $user_id, $username, $role, $action_type, $log_details);
-                    $log_stmt->execute();
-                    $log_stmt->close();
-                }
-                // ==================================================
-            }
-            $stmt->close();
-            
-            // I-redirect para matanggal yung URL parameters at hindi ma-refresh ang insert
-            header("Location: client_membershipplan.php?alert=success");
-            exit;
-        }
-    }
-}
-
-if (isset($_GET['alert']) && $_GET['alert'] == 'success') {
-    $alert_trigger = 'success';
-}
-
-// ==========================================
 // KUNIN ANG ACTIVE PLAN MULA SA DATABASE
 // ==========================================
 
@@ -213,8 +131,6 @@ $notif_bell_query->close();
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
     <script>
         tailwind.config = {
             darkMode: "class",
@@ -512,10 +428,10 @@ $notif_bell_query->close();
                     </div>
 
                     <div class="relative z-10 mt-auto pt-2">
-                        <button type="button" onclick="checkoutPlan('<?php echo $plan['id']; ?>', '<?php echo $plan['name']; ?>', <?php echo $plan['price']; ?>)" id="btn-<?php echo $plan['id']; ?>" class="w-full py-4 <?php echo $plan['is_popular'] ? 'bg-gradient-to-r from-accent to-yellow-600 text-white border-transparent' : 'bg-transparent text-black dark:text-white border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-accent'; ?> rounded-xl font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 group/btn">
-                            <?php echo $plan['is_popular'] ? 'Acquire VIP Plan' : 'Select Package'; ?>
-                            <i class='bx bx-right-arrow-alt text-base md:text-lg group-hover/btn:translate-x-1 transition-transform'></i>
-                        </button>
+                        <a href="../index.php#contact" class="w-full py-4 <?php echo $plan['is_popular'] ? 'bg-gradient-to-r from-accent to-yellow-600 text-white border-transparent' : 'bg-transparent text-black dark:text-white border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-accent'; ?> rounded-xl font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 group/btn">
+                            Ask in store
+                            <i class='bx bx-store text-base md:text-lg group-hover/btn:scale-110 transition-transform'></i>
+                        </a>
                     </div>
 
                 </div>
@@ -667,57 +583,6 @@ $notif_bell_query->close();
             targetCard.classList.add('flex');
         }
 
-        // --- SWEET ALERT THEME --- //
-        function getSwalTheme() {
-            const isDark = document.documentElement.classList.contains('dark');
-            return {
-                background: isDark ? '#151515' : '#F9F8F6',
-                color: isDark ? '#FFFFFF' : '#000000',
-                customClass: { popup: 'rounded-[2.5rem] border border-black/5 dark:border-white/10 p-8 shadow-2xl', confirmButton: 'px-8 py-4 bg-accent text-black font-bold uppercase text-[10px] rounded-xl' }
-            };
-        }
-
-        // --- PAYMONGO CHECKOUT AJAX FUNCTION --- //
-        async function checkoutPlan(planId, planName, price) {
-            const btn = document.getElementById('btn-' + planId);
-            const originalText = btn.innerHTML;
-            btn.innerHTML = "<i class='bx bx-loader-alt bx-spin text-lg'></i> PROCESSING...";
-            btn.disabled = true;
-
-            try {
-                const response = await fetch('process_plan_payment.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ plan_id: planId, plan_name: planName, price: price })
-                });
-                const data = await response.json();
-
-                if(data.success && data.redirect_url) {
-                    window.location.href = data.redirect_url; // Ipapadala ka sa PayMongo secure page
-                } else {
-                    Swal.fire({ title: '<span class="font-display text-2xl tracking-wider text-red-500">GATEWAY ERROR</span>', html: `<p class="text-xs font-semibold opacity-70 mt-2">${data.message}</p>`, icon: 'error', confirmButtonText: 'RETRY', confirmButtonColor: '#C6A664', ...getSwalTheme() });
-                    btn.innerHTML = originalText; btn.disabled = false;
-                }
-            } catch (err) {
-                Swal.fire({ title: '<span class="font-display text-2xl tracking-wider text-red-500">NETWORK ERROR</span>', html: '<p class="text-xs font-semibold opacity-70 mt-2">Cannot connect to secure gateway.</p>', icon: 'error', confirmButtonText: 'DISMISS', confirmButtonColor: '#C6A664', ...getSwalTheme() });
-                btn.innerHTML = originalText; btn.disabled = false;
-            }
-        }
-
-        // --- ALERT AFTER SUCCESSFUL PAYMENT RETURN --- //
-        window.addEventListener('DOMContentLoaded', () => {
-            const alertType = "<?= $alert_trigger ?>";
-            if (alertType === 'success') {
-                Swal.fire({
-                    title: '<span class="font-display text-2xl tracking-wider text-accent">MEMBERSHIP SECURED</span>',
-                    html: '<p class="text-xs font-semibold opacity-70 mt-2">Tagumpay! Naka-activate na ang iyong VIP Membership Plan. Pwede mo na magamit ang iyong sessions sa bookings space.</p>',
-                    icon: 'success',
-                    confirmButtonText: 'AWESOME',
-                    confirmButtonColor: '#C6A664',
-                    ...getSwalTheme()
-                });
-            }
-        });
     </script>
 </body>
 </html>

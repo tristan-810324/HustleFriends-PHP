@@ -1,4 +1,4 @@
-<header class="relative min-h-[100dvh] w-full bg-[#050505] overflow-hidden flex items-center justify-center selection:bg-accent selection:text-white">
+<header id="home" class="relative min-h-[100dvh] w-full bg-[#050505] overflow-hidden flex items-center justify-center selection:bg-accent selection:text-white">
     
     <!-- ========================================== -->
     <!-- BACKGROUND: FIXED CINEMATIC EFFECTS        -->
@@ -60,7 +60,7 @@
             <!-- RIGHT SIDE: VIP Floating Access Cards with Elevated Gradients -->
             <div class="lg:col-span-5 w-full max-w-2xl mx-auto lg:max-w-none flex flex-col gap-4 md:gap-5 lg:pl-6">
                 
-                <!-- Primary Action: SHOP -->
+                <!-- Primary Action: WALK-IN STORE -->
                 <!-- Light Mode: Charcoal (#2a2a2a). Dark Mode: Pitch Black (#151515 to black) -->
                 <a href="#shop" class="relative overflow-hidden bg-gradient-to-br from-[#2a2a2a] via-[#1f1f1f] to-[#111111] dark:from-[#151515] dark:via-[#0f0f0f] dark:to-black border border-white/15 dark:border-white/5 rounded-[1.5rem] md:rounded-[2rem] p-6 md:p-8 lg:p-10 group transition-all duration-500 hover:border-accent/50 hover:shadow-[0_20px_40px_-15px_rgba(198,166,100,0.3)] active:scale-[0.98] shadow-2xl shadow-black dark:shadow-none">
                     <!-- Hover Glow -->
@@ -69,14 +69,14 @@
                     <div class="relative z-10 flex flex-col h-full justify-between gap-8 md:gap-10">
                         <div class="flex justify-between items-start">
                             <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/10 dark:bg-white/5 border border-white/20 dark:border-white/10 flex items-center justify-center group-hover:bg-accent group-hover:border-accent group-hover:text-black transition-all duration-500">
-                                <span class="material-symbols-outlined text-[20px] md:text-[24px] text-white group-hover:text-black transition-colors duration-500">shopping_bag</span>
+                                <span class="material-symbols-outlined text-[20px] md:text-[24px] text-white group-hover:text-black transition-colors duration-500">storefront</span>
                             </div>
                             <span class="material-symbols-outlined text-white/40 dark:text-white/20 text-2xl md:text-3xl group-hover:text-accent group-hover:rotate-45 transition-all duration-500">arrow_outward</span>
                         </div>
                         
                         <div>
-                            <p class="text-[9px] md:text-[10px] font-sub font-bold uppercase tracking-[0.3em] text-accent mb-2">Collection 01</p>
-                            <h3 class="text-2xl md:text-3xl lg:text-4xl font-display uppercase tracking-wide text-white transition-colors duration-500">Explore Items</h3>
+                            <p class="text-[9px] md:text-[10px] font-sub font-bold uppercase tracking-[0.3em] text-accent mb-2">Walk-in Exclusive</p>
+                            <h3 class="text-2xl md:text-3xl lg:text-4xl font-display uppercase tracking-wide text-white transition-colors duration-500">Physical Drops</h3>
                         </div>
                     </div>
                 </a>

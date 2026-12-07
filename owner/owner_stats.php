@@ -33,7 +33,7 @@ if (isset($_GET['export'])) {
     elseif ($export_type === 'word') {
         header("Content-type: application/vnd.ms-word");
         header("Content-Disposition: attachment; filename=Ecommerce_Report.doc");
-        echo "<html><body><h1 style='text-align:center'>E-Commerce Stock Sold Audit</h1>";
+        echo "<html><body><h1 style='text-align:center'>In-Store Product Sales Audit</h1>";
         echo "<p style='text-align:center'>Period: ".($month ? date('F', mktime(0,0,0,$month,1)) : "Full Year")." $year</p>";
         echo "<table border='1' style='width:100%; border-collapse:collapse'><tr><th>Item Name</th><th>Units Sold</th></tr>";
         while($row = $result->fetch_assoc()) {
@@ -122,20 +122,20 @@ if ($selected_month !== '') {
 
 // --- DATABASE LOGIC (DYNAMIC) ---
 
-// 1. E-COMMERCE REVENUE
-$ecommerce_total = 0;
-$ecom_query = "SELECT SUM(sd.price) as total 
+// 1. RETAIL PRODUCT REVENUE
+$product_total = 0;
+$product_query = "SELECT SUM(sd.price) as total 
                FROM sale_details sd 
                JOIN sales s ON sd.sale_id = s.id 
                WHERE (sd.item_name NOT LIKE 'SERVICE BY:%' AND sd.item_name NOT LIKE 'FRESH CUT%') 
                AND YEAR(s.created_at) = '$selected_year'" . ($selected_month != '' ? " AND MONTH(s.created_at) = '$selected_month'" : "");
 
-$ecom_res = $conn->query($ecom_query);
-if($ecom_res) {
-    $row = $ecom_res->fetch_assoc();
-    $ecommerce_total = $row['total'] ?? 0;
+$product_res = $conn->query($product_query);
+if($product_res) {
+    $row = $product_res->fetch_assoc();
+    $product_total = $row['total'] ?? 0;
 }
-$overall_sales = "₱ " . number_format($ecommerce_total, 2);
+$overall_sales = "₱ " . number_format($product_total, 2);
 
 // 2. BARBERSHOP REVENUE
 $barber_total = 0;
@@ -299,7 +299,7 @@ if ($sales_res && $sales_res->num_rows > 0) {
                 <span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span>
             </a>
 
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">E-Commerce</p>
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
             <a href="owner_additems.php" class="nav-link">
                 <i class='bx bx-plus-circle text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span>
@@ -456,7 +456,7 @@ if ($sales_res && $sales_res->num_rows > 0) {
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 animate-fade-in-up anim-delay-100">
                 <div class="saas-card bg-accent/[0.03] border-accent/10">
                     <div class="flex justify-between items-start mb-4">
-                        <p class="text-[10px] uppercase tracking-[0.2em] text-black/40 dark:text-white/30 font-black">E-Commerce Revenue</p>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-black/40 dark:text-white/30 font-black">Retail Product Revenue</p>
                         <i class='bx bx-shopping-bag text-accent text-xl'></i>
                     </div>
                     <h3 class="text-5xl font-display text-accent tracking-tighter leading-none mb-2"><?php echo $overall_sales; ?></h3>
@@ -489,7 +489,7 @@ if ($sales_res && $sales_res->num_rows > 0) {
                 <div class="saas-card lg:col-span-3 min-h-[450px]">
                     <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
                         <div>
-                            <h5 class="font-display text-3xl uppercase italic tracking-tight">E-Commerce <span class="text-accent">Stock Sold</span></h5>
+                            <h5 class="font-display text-3xl uppercase italic tracking-tight">Retail <span class="text-accent">Products Sold</span></h5>
                             <p class="text-[9px] uppercase tracking-[0.3em] opacity-30">Inventory Distribution vs Demand</p>
                         </div>
                         <div class="flex gap-2">
@@ -668,7 +668,7 @@ if ($sales_res && $sales_res->num_rows > 0) {
             window.location.href = `?export=csv&year=${year}&month=${month}`;
         }
 
-        // E-Commerce Bar Chart
+        // Retail product sales bar chart
         const ctxSales = document.getElementById('salesChart').getContext('2d');
         new Chart(ctxSales, {
             type: 'bar',
@@ -702,7 +702,7 @@ if ($sales_res && $sales_res->num_rows > 0) {
             data: {
                 labels: ['Services', 'Products'],
                 datasets: [{
-                    data: [<?php echo $barber_total; ?>, <?php echo $ecommerce_total; ?>],
+                    data: [<?php echo $barber_total; ?>, <?php echo $product_total; ?>],
                     backgroundColor: ['#C6A664', productsColor],
                     borderWidth: 0,
                     hoverOffset: 20

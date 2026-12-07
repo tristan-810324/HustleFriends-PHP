@@ -30,32 +30,70 @@ $page_title = "HUSTLE FRIENDS ® – Wear. Cut. Brew.";
     const nav = document.getElementById('mainNav');
     const mobileMenu = document.getElementById('mobileMenu');
     const menuContent = document.getElementById('menuContent');
+    const menuToggle = document.getElementById('menuToggle');
+    const sectionIds = ['home', 'shop', 'barber', 'coffee', 'contact'];
+    const sectionLinks = document.querySelectorAll('[data-section-link]');
 
-    // Function para sa Mobile Menu
     function toggleMenu() {
-        mobileMenu.classList.toggle('invisible');
-        mobileMenu.classList.toggle('opacity-0');
-        menuContent.classList.toggle('-translate-x-full');
-        document.body.classList.toggle('overflow-hidden');
+        const isOpening = mobileMenu.classList.contains('invisible');
+        mobileMenu.classList.toggle('invisible', !isOpening);
+        mobileMenu.classList.toggle('opacity-0', !isOpening);
+        mobileMenu.setAttribute('aria-hidden', String(!isOpening));
+        menuContent.classList.toggle('-translate-x-full', !isOpening);
+        menuToggle.setAttribute('aria-expanded', String(isOpening));
+        menuToggle.setAttribute('aria-label', isOpening ? 'Close navigation menu' : 'Open navigation menu');
+        document.body.classList.toggle('overflow-hidden', isOpening);
     }
 
-       const burgerBtn = document.querySelector('button.material-symbols-outlined');
-    if(burgerBtn && burgerBtn.innerText === 'menu') {
-        burgerBtn.onclick = toggleMenu;
-    }
+    menuToggle.addEventListener('click', toggleMenu);
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !mobileMenu.classList.contains('invisible')) {
+            toggleMenu();
+        }
+    });
 
     function toggleDarkMode() {
         const isDark = document.documentElement.classList.toggle('dark');
         localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
     }
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            nav.classList.replace('nav-at-top', 'nav-scrolled');
-        } else {
-            nav.classList.replace('nav-scrolled', 'nav-at-top');
-        }
-    });
+    function updateActiveSection() {
+        const activationPoint = window.innerHeight * 0.35;
+        let activeSection = 'home';
+
+        sectionIds.forEach((sectionId) => {
+            const section = document.getElementById(sectionId);
+            if (section && section.getBoundingClientRect().top <= activationPoint) {
+                activeSection = sectionId;
+            }
+        });
+
+        sectionLinks.forEach((link) => {
+            if (link.dataset.sectionLink === activeSection) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    let navigationFramePending = false;
+    function updateNavigationOnScroll() {
+        if (navigationFramePending) return;
+
+        navigationFramePending = true;
+        window.requestAnimationFrame(() => {
+            const isScrolled = window.scrollY > 50;
+            nav.classList.toggle('nav-scrolled', isScrolled);
+            nav.classList.toggle('nav-at-top', !isScrolled);
+            updateActiveSection();
+            navigationFramePending = false;
+        });
+    }
+
+    window.addEventListener('scroll', updateNavigationOnScroll, { passive: true });
+    window.addEventListener('resize', updateNavigationOnScroll);
+    updateNavigationOnScroll();
 </script>
 
 </html>

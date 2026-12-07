@@ -1,6 +1,6 @@
 
     <!-- Coffee Section -->
-    <section id="coffee" class="py-16 md:py-24 bg-background-light dark:bg-background-dark overflow-hidden border-t border-black/5 dark:border-white/5">
+    <section id="coffee" class="scroll-mt-24 py-16 md:py-24 bg-white dark:bg-background-dark overflow-hidden border-t border-black/10 dark:border-white/10">
         <div class="max-w-[1400px] mx-auto px-6 md:px-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                 <div class="lg:col-span-5 space-y-6 md:space-y-8 order-1 text-center lg:text-left">

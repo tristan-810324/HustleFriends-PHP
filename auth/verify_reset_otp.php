@@ -7,7 +7,7 @@ $success_message = '';
 
 // Check kung may session ng reset email, kung wala, balik sa forgot-password
 if (!isset($_SESSION['reset_email'])) {
-    header("Location: forgot-password.php");
+    header("Location: forgot_Password.php");
     exit();
 }
 
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['otp'])) {
     if ($_SESSION['reset_otp_attempts'] >= 4) { 
         unset($_SESSION['reset_email']);
         unset($_SESSION['reset_otp_attempts']);
-        echo "<script>alert('Too many failed attempts. Please request a new reset link.'); window.location.href='forgot-password.php';</script>";
+        echo "<script>alert('Too many failed attempts. Please request a new reset link.'); window.location.href='forgot_Password.php';</script>";
         exit();
     }
 
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['otp'])) {
         } else {
             unset($_SESSION['reset_email']);
             unset($_SESSION['reset_otp_attempts']);
-            echo "<script>alert('Security limit reached. Please try again.'); window.location.href='forgot-password.php';</script>";
+            echo "<script>alert('Security limit reached. Please try again.'); window.location.href='forgot_Password.php';</script>";
             exit();
         }
     }

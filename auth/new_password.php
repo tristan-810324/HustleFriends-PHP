@@ -4,7 +4,7 @@ include(__DIR__ . '/../config/db.php');
 
 // Security check: Dapat galing ka sa OTP verification
 if (!isset($_SESSION['reset_email']) || !isset($_SESSION['otp_verified'])) {
-    header("Location: forgot-password.php");
+    header("Location: forgot_Password.php");
     exit();
 }
 

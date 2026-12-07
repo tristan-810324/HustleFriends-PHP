@@ -25,14 +25,11 @@ if ($check_col && $check_col->num_rows == 0) {
 // 1. Mark Single Notification as Read
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mark_read_id'])) {
     $notif_id = intval($_POST['mark_read_id']);
-    // Skip real DB update if it's the dynamic pending pack alert
-    if ($notif_id !== 999999999) {
-        $upd = $conn->prepare("UPDATE notifications SET is_read = 1 WHERE id = ? AND user_id = ?");
-        if ($upd) {
-            $upd->bind_param("ii", $notif_id, $user_id);
-            $upd->execute();
-            $upd->close();
-        }
+    $upd = $conn->prepare("UPDATE notifications SET is_read = 1 WHERE id = ? AND user_id = ?");
+    if ($upd) {
+        $upd->bind_param("ii", $notif_id, $user_id);
+        $upd->execute();
+        $upd->close();
     }
     exit;
 }
@@ -51,14 +48,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mark_all_read'])) {
 // 3. Clear Single Notification (Soft Delete)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['clear_id'])) {
     $notif_id = intval($_POST['clear_id']);
-    // Skip real DB update if it's the dynamic pending pack alert
-    if ($notif_id !== 999999999) {
-        $upd = $conn->prepare("UPDATE notifications SET is_hidden = 1 WHERE id = ? AND user_id = ?");
-        if ($upd) {
-            $upd->bind_param("ii", $notif_id, $user_id);
-            $upd->execute();
-            $upd->close();
-        }
+    $upd = $conn->prepare("UPDATE notifications SET is_hidden = 1 WHERE id = ? AND user_id = ?");
+    if ($upd) {
+        $upd->bind_param("ii", $notif_id, $user_id);
+        $upd->execute();
+        $upd->close();
     }
     exit;
 }
@@ -86,15 +80,6 @@ if (isset($_GET['action']) && $_GET['action'] === 'get_unread_count') {
             $count = $row['unread'];
         }
         $cnt_query->close();
-    }
-
-    // Add +1 unread count dynamically if there are pending packages
-    $pending_pack_query = $conn->query("SELECT COUNT(id) as to_pack FROM sales WHERE status = 'pending_pack'");
-    if ($pending_pack_query) {
-        $pending_data = $pending_pack_query->fetch_assoc();
-        if ($pending_data['to_pack'] > 0) {
-            $count++;
-        }
     }
 
     echo json_encode(['unread_count' => $count]);
@@ -152,32 +137,7 @@ if ($notif_query) {
     $notif_query->close();
 }
 
-// ================= DYNAMIC PENDING PACKAGES ALERT LOGIC =================
-$pending_pack_query = $conn->query("SELECT COUNT(id) as to_pack FROM sales WHERE status = 'pending_pack'");
-if ($pending_pack_query) {
-    $pending_data = $pending_pack_query->fetch_assoc();
-    if ($pending_data['to_pack'] > 0) {
-        $to_pack_count = $pending_data['to_pack'];
-        
-        $dynamic_notif = [
-            "id" => 999999999, // Fake ID for dynamic handling
-            "icon" => "bx-box bx-tada", // Adds animation to the box icon
-            "icon_bg" => "bg-red-500/10",
-            "icon_color" => "text-red-500",
-            "category" => "system",
-            "title" => "Action Required: Packing",
-            "message" => "There are $to_pack_count pending package(s) ready for shipment. Please proceed to the Fulfillment Hub.",
-            "date" => date('M d, Y'),
-            "time" => date('h:i A'),
-            "time_ago" => "System Alert",
-            "is_unread" => true
-        ];
-        
-        // Push this alert to the very top of notifications
-        array_unshift($all_notifications, $dynamic_notif);
-        $total_unread++;
-    }
-}
+
 // ========================================================================
 
 $notif_bell = array_slice($all_notifications, 0, 5);
@@ -287,12 +247,11 @@ $unread_count = $total_unread;
 
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Sales & Reports</p>
             <a href="staff_paymenthistory.php" class="nav-link"><i class='bx bx-receipt text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span></a>
-            <a href="staff_topack.php" class="nav-link"><i class='bx bx-box text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Ready to Pack</span></a> 
             
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">System</p>
             <a href="staff_notif.php" class="nav-link active"><i class='bx bx-bell text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span></a>
             <a href="staff_messages.php" class="nav-link"><i class='bx bx-envelope text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Messages</span></a>
-            <a href="staff_profile.php" class="nav-link"><i class='bx bx-user-pin text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Profile</span></a>
+            <a href="staff_setting.php" class="nav-link"><i class='bx bx-cog text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Settings</span></a>
         </nav>
 
         <div class="p-8 border-t border-black/10 dark:border-white/5">

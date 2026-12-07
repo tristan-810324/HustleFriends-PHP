@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['deploy_product'])) {
             $status_msg = "Product Deployed Successfully!";
             
             // --- INSERT LOG RECORD ---
-            $log_action = "Deploy E-Commerce Product";
+            $log_action = "Add Walk-In Product";
             $log_details = "Added new item: " . $name . " (Price: ₱" . $price . ", Stock: " . $stock . ")";
             $log_stmt = $conn->prepare("INSERT INTO activity_logs (user_id, username, role, action_type, details) VALUES (?, ?, ?, ?, ?)");
             $log_stmt->bind_param("issss", $_SESSION['user_id'], $_SESSION['username'], $_SESSION['role'], $log_action, $log_details);
@@ -246,7 +246,7 @@ if ($notif_query) {
                 <span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span>
             </a>
 
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">E-Commerce</p>
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
             <a href="owner_additems.php" class="nav-link active">
                 <i class='bx bx-plus-circle text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span>

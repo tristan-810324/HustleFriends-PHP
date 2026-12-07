@@ -91,6 +91,12 @@ $display_list = array_merge($dummy_data, $appointment_list);
 
         .filter-btn { @apply px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border border-black/10 dark:border-white/10 transition-all duration-300 hover:bg-accent hover:text-black; }
         .filter-btn.active { @apply bg-accent text-black border-accent shadow-lg shadow-accent/20; }
+
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { @apply bg-[#E5E7EB] dark:bg-[#1A1A1A] rounded-full; }
+        ::-webkit-scrollbar-thumb { @apply bg-black/20 dark:bg-white/10 rounded-full transition-colors hover:bg-accent dark:hover:bg-accent; }
+        * { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.2) transparent; }
+        .dark * { scrollbar-color: rgba(255,255,255,0.1) transparent; }
     </style>
 </head>
 
@@ -113,10 +119,49 @@ $display_list = array_merge($dummy_data, $appointment_list);
                 <span class="text-[11px] uppercase tracking-[0.2em]">Overall Sales</span>
             </a>
 
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Shop Activity</p>
+            <a href="owner_notif.php" class="nav-link">
+                <i class='bx bx-bell text-xl'></i>
+                <span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span>
+            </a>
+
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
+            <a href="owner_additems.php" class="nav-link">
+                <i class='bx bx-plus-circle text-xl'></i>
+                <span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span>
+            </a>
+            <a href="owner_viewstocks.php" class="nav-link">
+                <i class='bx bx-package text-xl'></i>
+                <span class="text-[11px] uppercase tracking-[0.2em]">Inventory / Stock</span>
+            </a>
+
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Histories</p>
+            <a href="owner_paymenthistory.php" class="nav-link">
+                <i class='bx bx-receipt text-xl'></i>
+                <span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span>
+            </a>
             <a href="owner_schedules.php" class="nav-link active">
                 <i class='bx bx-history text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Booking History</span>
+            </a>
+
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Management</p>
+            <a href="owner_editmembership.php" class="nav-link">
+                <i class='bx bx-id-card text-xl'></i>
+                <span class="text-[11px] uppercase tracking-[0.2em]">Edit Membership Plan</span>
+            </a>
+            <a href="owner_management.php" class="nav-link">
+                <i class='bx bx-group text-xl'></i>
+                <span class="text-[11px] uppercase tracking-[0.2em]">Staff Management</span>
+            </a>
+            <a href="owner_messages.php" class="nav-link">
+                <i class='bx bx-message-square-dots text-xl'></i>
+                <span class="text-[11px] uppercase tracking-[0.2em]">Messages</span>
+            </a>
+
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Profile Settings</p>
+            <a href="owner_setting.php" class="nav-link">
+                <i class='bx bx-cog text-xl'></i>
+                <span class="text-[11px] uppercase tracking-[0.2em]">Settings</span>
             </a>
         </nav>
 

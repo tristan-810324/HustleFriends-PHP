@@ -34,7 +34,7 @@ if (isset($_GET['delete_id'])) {
     
     if ($stmt->execute()) {
         // --- INSERT LOG RECORD ---
-        $log_action = "Delete E-Commerce Product";
+        $log_action = "Remove Walk-In Product";
         $log_details = "Removed asset: " . $deleted_product_name;
         $log_stmt = $conn->prepare("INSERT INTO activity_logs (user_id, username, role, action_type, details) VALUES (?, ?, ?, ?, ?)");
         $log_stmt->bind_param("issss", $_SESSION['user_id'], $_SESSION['username'], $_SESSION['role'], $log_action, $log_details);
@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['update_product'])) {
     
     if ($stmt->execute()) {
         // --- INSERT LOG RECORD ---
-        $log_action = "Edit E-Commerce Product";
+        $log_action = "Update Walk-In Product";
         $log_details = "Updated asset: " . $name . " (New Price: ₱" . $price . ", Total Stock: " . $total_stock . ")";
         $log_stmt = $conn->prepare("INSERT INTO activity_logs (user_id, username, role, action_type, details) VALUES (?, ?, ?, ?, ?)");
         $log_stmt->bind_param("issss", $_SESSION['user_id'], $_SESSION['username'], $_SESSION['role'], $log_action, $log_details);
@@ -268,7 +268,7 @@ $result = $conn->query($sql);
                 <span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span>
             </a>
 
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">E-Commerce</p>
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
             <a href="owner_additems.php" class="nav-link">
                 <i class='bx bx-plus-circle text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span>

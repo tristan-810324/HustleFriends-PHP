@@ -236,7 +236,7 @@ if ($notif_query) {
                 <span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span>
             </a>
 
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">E-Commerce</p>
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
             <a href="owner_additems.php" class="nav-link">
                 <i class='bx bx-plus-circle text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span>

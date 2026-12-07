@@ -59,31 +59,6 @@ if ($notif_query) {
     $notif_query->close();
 }
 
-// ================= DYNAMIC PENDING PACKAGES ALERT LOGIC =================
-$pending_pack_query_alert = $conn->query("SELECT COUNT(id) as to_pack FROM sales WHERE status = 'pending_pack'");
-if ($pending_pack_query_alert) {
-    $pending_data_alert = $pending_pack_query_alert->fetch_assoc();
-    if ($pending_data_alert['to_pack'] > 0) {
-        $to_pack_count_alert = $pending_data_alert['to_pack'];
-        
-        $dynamic_notif = [
-            "id" => 999999999, // Fake ID for dynamic handling
-            "icon" => "bx-box bx-tada", 
-            "icon_bg" => "bg-red-500/10",
-            "icon_color" => "text-red-500",
-            "title" => "Action Required: Packing",
-            "message" => "There are $to_pack_count_alert pending package(s) ready for shipment. Please proceed to the Fulfillment Hub.",
-            "time_ago" => "System Alert",
-            "is_unread" => true
-        ];
-        
-        // Push this alert to the very top of notifications
-        array_unshift($all_notifications, $dynamic_notif);
-        $total_unread++;
-    }
-}
-// ========================================================================
-
 $notif_bell = array_slice($all_notifications, 0, 5);
 $unread_count = $total_unread;
 // ========================================================================
@@ -241,12 +216,11 @@ if ($result) {
 
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Sales & Reports</p>
             <a href="staff_paymenthistory.php" class="nav-link"><i class='bx bx-receipt text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span></a>
-            <a href="staff_topack.php" class="nav-link"><i class='bx bx-box text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Ready to Pack</span></a> 
             
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">System</p>
             <a href="staff_notif.php" class="nav-link"><i class='bx bx-bell text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span></a>
             <a href="staff_messages.php" class="nav-link active"><i class='bx bx-envelope text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Messages</span></a>
-            <a href="staff_profile.php" class="nav-link"><i class='bx bx-user-pin text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Profile</span></a>
+            <a href="staff_setting.php" class="nav-link"><i class='bx bx-cog text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Settings</span></a>
         </nav>
 
         <div class="p-8 border-t border-black/10 dark:border-white/5">
@@ -526,21 +500,6 @@ if ($result) {
         function markItemAsRead(event, buttonElement, id) {
             event.stopPropagation();
             
-            if (id === 999999999) {
-                const item = buttonElement.closest('.group\\/item');
-                const unreadDot = item.querySelector('.unread-dot');
-                if (unreadDot) {
-                    unreadDot.style.transition = 'all 0.3s';
-                    unreadDot.style.opacity = '0';
-                    unreadDot.style.transform = 'scale(0)';
-                    setTimeout(() => unreadDot.remove(), 300);
-                }
-                buttonElement.remove();
-                item.classList.add('opacity-60');
-                decreaseUnreadCount();
-                return;
-            }
-
             const item = buttonElement.closest('.group\\/item');
             const unreadDot = item.querySelector('.unread-dot');
             
@@ -567,20 +526,6 @@ if ($result) {
             event.stopPropagation();
             const item = buttonElement.closest('.group\\/item');
             
-            if (id === 999999999) {
-                if (item.querySelector('.unread-dot')) {
-                    decreaseUnreadCount();
-                }
-                item.style.transition = 'all 0.3s';
-                item.style.opacity = '0';
-                item.style.transform = 'translateX(20px)';
-                setTimeout(() => {
-                    item.remove();
-                    checkEmptyState();
-                }, 300);
-                return;
-            }
-
             if (item.querySelector('.unread-dot')) {
                 decreaseUnreadCount();
             }

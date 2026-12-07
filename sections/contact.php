@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_contact'])) {
 }
 ?>
 
-<section id="contact" class="py-24 bg-background-light dark:bg-background-dark border-t border-black/5 dark:border-white/5">
+<section id="contact" class="scroll-mt-24 py-24 bg-white dark:bg-background-dark border-t border-black/10 dark:border-white/10">
         <div class="max-w-[1400px] mx-auto px-10 md:px-16">
             <div class="mb-16 text-center">
                 <span class="text-accent font-sub font-bold uppercase tracking-[0.3em] text-[11px] mb-4 block">Connect With Us</span>

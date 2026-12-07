@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error = "Please fill in all fields.";
     } else {
         // Kunin ang user data base sa email o username
-        $stmt = $conn->prepare("SELECT id, username, email, password, role, is_verified, otp FROM users WHERE (email = ? OR username = ?) AND is_active = 1 LIMIT 1");
+        $stmt = $conn->prepare("SELECT id, username, email, password, role, is_verified FROM users WHERE (email = ? OR username = ?) AND is_active = 1 LIMIT 1");
         $stmt->bind_param("ss", $identifier, $identifier);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -37,49 +37,68 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     require __DIR__ . '/../PHPMailer/src/SMTP.php';
                     require_once __DIR__ . '/../config/smtp.php';
                     
-                    $mail = new PHPMailer\PHPMailer\PHPMailer(true);
-                    try {
-                        configure_hustle_smtp($mail);
-                        $mail->setFrom($_ENV['SMTP_FROM_EMAIL'], 'Hustle Friends Co.');
-                        $mail->addAddress($user['email'], $user['username']);
-                        $mail->isHTML(true);
-                        $mail->Subject = 'Verify your Account';
-                        $mail->Body = "
-                            <h2>Hustle Friends Verification</h2>
-                            <p>You are logging in for the first time. Use this code to verify your account:</p>
-                            <h1 style='letter-spacing:8px; background:#f4f4f4; padding:15px; text-align:center;'>{$user['otp']}</h1>
-                            <p>This code expires in 10 minutes.</p>";
-                        $mail->send();
-                    } catch (Exception $e) {
-                        error_log('Login OTP email failed.');
-                    }
+                    $otp = (string) random_int(100000, 999999);
+                    $otp_expiry = date('Y-m-d H:i:s', strtotime('+10 minutes'));
+                    $otp_stmt = $conn->prepare("UPDATE users SET otp = ?, otp_expires_at = ? WHERE id = ? AND is_verified = 0");
 
-                    $_SESSION['pending_email'] = $user['email']; 
-                    echo "<script>
-                        alert('Account not verified. OTP has been sent to your email.');
-                        window.location.href='verify_otp.php';
-                    </script>";
+                    if ($otp_stmt) {
+                        $otp_stmt->bind_param("ssi", $otp, $otp_expiry, $user['id']);
+                        if ($otp_stmt->execute() && $otp_stmt->affected_rows === 1) {
+                            $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+                            try {
+                                configure_hustle_smtp($mail);
+                                $mail->setFrom($_ENV['SMTP_FROM_EMAIL'], 'Hustle Friends Co.');
+                                $mail->addAddress($user['email'], $user['username']);
+                                $mail->isHTML(true);
+                                $mail->Subject = 'Verify your Account';
+                                $mail->Body = "
+                                    <div style='font-family: Arial, sans-serif; color: #111111;'>
+                                        <h2>Hustle Friends Verification</h2>
+                                        <p>You are logging in for the first time. Use this code to verify your account:</p>
+                                        <h1 style='color: #111111; letter-spacing: 8px; background: #f4f4f4; padding: 15px; text-align: center;'>" . htmlspecialchars($otp, ENT_QUOTES, 'UTF-8') . "</h1>
+                                        <p>This code expires in 10 minutes.</p>
+                                    </div>";
+                                $mail->AltBody = "Hustle Friends Verification\nYour verification code is: {$otp}\nThis code expires in 10 minutes.";
+                                $mail->send();
+
+                                $_SESSION['pending_email'] = $user['email'];
+                                echo "<script>
+                                    alert('Account not verified. Please check your email for the verification code.');
+                                    window.location.href='verify_otp.php';
+                                </script>";
+                                exit;
+                            } catch (Exception $e) {
+                                error_log('Login OTP email failed.');
+                                $error = "We couldn't send your verification code. Please try again.";
+                            }
+                        } else {
+                            error_log('Login OTP could not be saved.');
+                            $error = "We couldn't prepare your verification code. Please try again.";
+                        }
+                    } else {
+                        error_log('Login OTP update could not be prepared.');
+                        $error = "We couldn't prepare your verification code. Please try again.";
+                    }
+                } else {
+                    // SUCCESS LOGIN
+                    session_regenerate_id(true);
+                    $_SESSION['user_id']   = $user['id'];
+                    $_SESSION['username']  = $user['username'];
+                    $_SESSION['role']      = $user['role'];
+                    $_SESSION['email']     = $user['email'];
+
+                    // Redirect base sa role
+                    if ($user['role'] === 'owner') {
+                        header("Location: ../owner/owner_dashboard.php");
+                    } elseif ($user['role'] === 'staff') {
+                        header("Location: ../staff/staff_dashboard.php");
+                    } elseif ($user['role'] === 'admin') {
+                        header("Location: ../admin/admin_dashboard.php");
+                    } else {
+                        header("Location: ../client/client_dashboard.php");
+                    }
                     exit;
                 }
-
-                // SUCCESS LOGIN
-                session_regenerate_id(true);
-                $_SESSION['user_id']   = $user['id'];
-                $_SESSION['username']  = $user['username'];
-                $_SESSION['role']      = $user['role'];
-                $_SESSION['email']     = $user['email'];
-
-                // Redirect base sa role
-                if ($user['role'] === 'owner') {
-                    header("Location: ../owner/owner_dashboard.php");
-                } elseif ($user['role'] === 'staff') {
-                    header("Location: ../staff/staff_dashboard.php");
-                } elseif ($user['role'] === 'admin') {
-                    header("Location: ../admin/admin_dashboard.php");
-                } else {
-                    header("Location: ../client/client_dashboard.php");
-                }
-                exit;
             } else {
                 $error = "Incorrect password.";
             }

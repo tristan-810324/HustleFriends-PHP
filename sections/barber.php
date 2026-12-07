@@ -1,7 +1,7 @@
 
 
     <!-- Barber Section -->
-    <section id="barber" class="py-20 md:py-28 bg-background-light dark:bg-background-dark overflow-hidden">
+    <section id="barber" class="scroll-mt-24 py-20 md:py-28 bg-white dark:bg-background-dark overflow-hidden border-t border-black/10 dark:border-white/10">
         <div class="max-w-[1400px] mx-auto px-6 md:px-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
                 <div class="lg:col-span-6 relative order-1">

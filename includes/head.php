@@ -3,13 +3,6 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Bilangin ang items sa cart para sa badge
-$initial_cart_count = 0;
-if (isset($_SESSION['cart'])) {
-    foreach ($_SESSION['cart'] as $item) {
-        $initial_cart_count += $item['quantity'];
-    }
-}
 ?>
 <head>
     <meta charset="utf-8" />
@@ -70,15 +63,14 @@ if (isset($_SESSION['cart'])) {
         }
         .nav-link:hover::after { @apply translate-x-0; }
 
+        .nav-section-link { @apply rounded-full px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white; }
+        .nav-section-link[aria-current="location"] { @apply bg-[#C2AA72] text-[#181713] shadow-sm hover:bg-[#CEB982] hover:text-[#181713]; }
+        .mobile-section-link { @apply border-b border-white/[0.07] py-4 font-display text-2xl uppercase tracking-wide text-white/80 transition-colors hover:text-white; }
+        .mobile-section-link[aria-current="location"] { @apply text-[#C2AA72]; }
+
         /* Components */
         .text-stroke { -webkit-text-stroke: 1.5px white; color: transparent; }
-        .glass-card { @apply bg-white/5 backdrop-blur-xl border border-white/20 hover:border-accent/50 transition-all duration-500; }
-
-        /* Cart Badge */
-        #cartBadge {
-            @apply absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold 
-                   w-4 h-4 flex items-center justify-center rounded-full transition-transform duration-300;
-        }
+        .glass-card { @apply bg-[#FAF9F6] dark:bg-white/[0.04] backdrop-blur-xl border border-black/[0.06] dark:border-white/10 hover:border-accent/50 transition-all duration-500; }
 
         /* Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
@@ -86,14 +78,13 @@ if (isset($_SESSION['cart'])) {
         ::-webkit-scrollbar-thumb { background: #C6A664; }
 
         /* Navbar Scroll States */
-        .nav-at-top { @apply bg-transparent text-white border-transparent; }
-        .nav-at-top img { @apply invert; }
+        .nav-at-top { @apply bg-black/80 text-white border-white/[0.08] backdrop-blur-xl; }
+        .nav-at-top img { @apply brightness-0 invert; }
 
         .nav-scrolled { 
-            @apply bg-white/70 dark:bg-black/60 backdrop-blur-lg 
-                   border-b border-black/[0.03] dark:border-white/[0.05] 
-                   text-black dark:text-white; 
+            @apply bg-[#111110]/95 text-white backdrop-blur-xl
+                   border-white/[0.08] shadow-2xl shadow-black/20;
         }
-        .nav-scrolled img { @apply invert-0 dark:invert; }
+        .nav-scrolled img { @apply brightness-0 invert; }
     </style>
 </head>

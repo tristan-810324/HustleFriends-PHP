@@ -18,14 +18,14 @@ $selected_year = isset($_GET['year']) ? $conn->real_escape_string($_GET['year'])
 $selected_month = isset($_GET['month']) ? $conn->real_escape_string($_GET['month']) : 'all';
 $selected_type = isset($_GET['type']) ? $conn->real_escape_string($_GET['type']) : 'all'; // Transaction Type Filter
 
-// Base where clause for Sales (POS & Online)
+// Base where clause for walk-in and legacy sales
 $where_sales = "WHERE YEAR(s.created_at) = '$selected_year'";
 if ($selected_month !== 'all') {
     $where_sales .= " AND MONTH(s.created_at) = '$selected_month'";
 }
 if ($selected_type === 'walkin') {
     $where_sales .= " AND s.payment_method = 'Walk-in (Cash)'";
-} elseif ($selected_type === 'ecommerce') {
+} elseif ($selected_type === 'other') {
     $where_sales .= " AND s.payment_method != 'Walk-in (Cash)'";
 }
 
@@ -402,7 +402,7 @@ if ($notif_query) {
                 <span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span>
             </a>
 
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">E-Commerce</p>
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
             <a href="owner_additems.php" class="nav-link">
                 <i class='bx bx-plus-circle text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span>
@@ -543,7 +543,7 @@ if ($notif_query) {
                         <select name="type" class="filter-select">
                             <option value="all" <?php echo ($selected_type == 'all') ? 'selected' : ''; ?>>All Sources</option>
                             <option value="walkin" <?php echo ($selected_type == 'walkin') ? 'selected' : ''; ?>>Walk-in (POS)</option>
-                            <option value="ecommerce" <?php echo ($selected_type == 'ecommerce') ? 'selected' : ''; ?>>eCommerce (Online)</option>
+                            <option value="other" <?php echo ($selected_type == 'other') ? 'selected' : ''; ?>>Other / Legacy Sales</option>
                             <option value="membership" <?php echo ($selected_type == 'membership') ? 'selected' : ''; ?>>VIP Memberships</option>
                         </select>
                         <i class='bx bx-chevron-down text-accent text-xs'></i>

@@ -95,7 +95,7 @@ $logs_res = $conn->query($logs_sql);
             <a href="owner_dashboard.php" class="nav-link"><i class='bx bxs-home-circle text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Home</span></a>
             <a href="owner_stats.php" class="nav-link"><i class='bx bx-line-chart text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Overall Sales</span></a>
 
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">E-Commerce</p>
+            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
             <a href="owner_additems.php" class="nav-link"><i class='bx bx-plus-circle text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span></a>
             <a href="owner_viewstocks.php" class="nav-link"><i class='bx bx-package text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Inventory / Stock</span></a>
             
