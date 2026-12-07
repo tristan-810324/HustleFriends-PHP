@@ -1,27 +1,52 @@
-Hustle Friends: An Enterprise-Grade Unified Web Ecosystem and Automated Transaction Management System
+# Hustle Friends
 
-A full-stack web application designed to unify walk-in point-of-sale operations, priority service scheduling, and inventory management in a single platform.
+Hustle Friends is a PHP and MySQL web application for managing a barbershop, in-store retail, memberships, and walk-in sales. It provides separate experiences for clients, staff, and owners.
 
-Key Modules:
+## Current sales model
 
-- In-Store Retail (Wear): Product catalog and inventory managed for in-person browsing and staff-assisted walk-in sales.
+The public **Shop** section is a product showcase, not an online store. Customers cannot add products to a customer-facing cart or complete an online checkout. Product purchases and payments are handled in person by staff through the walk-in point-of-sale (POS) portal. The customer e-commerce and PayMongo checkout flows have been removed.
 
-- Barber Scheduling (Cut): Priority appointment booking system integrated with unique VIP membership session deduction logic.
+The staff POS may use an item tray/cart internally to build a walk-in sale; it is not an online customer shopping cart.
 
-- Administrative POS Console: A staff-operated point-of-sale terminal for walk-in purchases, cash payments, inventory tracking, and receipt generation.
+## Features
 
-- Master Command & Audit Trail: A secured multi-level auth panel backed by a live continuous activity logger for system-wide auditing.
+- **Public landing page:** Introduces the shop, barber services, coffee, and contact information. Product cards direct visitors to the physical store.
+- **Client portal:** View membership plans, manage account details, review transactions and booking history, and book barber appointments when eligible membership sessions are available.
+- **Staff portal:** Process walk-in cash sales, manage inventory and appointments, view payment history, and access messages, activity logs, and account settings.
+- **Owner portal:** Manage users and membership plans, review bookings and payment history, oversee stock, and view sales statistics and available report downloads.
+- **Authentication and account security:** Role-based portal access, email OTP verification, password recovery, profile settings, and activity logs.
 
-- Advanced Analytics & Reporting Engine: Integrated financial reporting system that dynamically generates and exports highly detailed sales, inventory, and transaction summaries directly into Microsoft Excel and Word document matrices for administrative auditing.
+## Technology
 
-My technical Growth 💡
+- PHP with MySQL/MariaDB through `mysqli`
+- JavaScript, Tailwind CSS (CDN), and Boxicons
+- PHPMailer for SMTP email delivery
+- `.env` configuration for database and SMTP settings
 
-this solo project shows my ability to build complete web applications. I designed the database to support inventory and walk-in sales, and created the dark-mode UI/UX design. This project helped me master how to combine backend operations with clean, user-friendly frontend design.
+## Local setup
 
-## Local configuration
+1. Install a local PHP/MySQL environment such as XAMPP, then start Apache and MySQL.
+2. Place the project inside your web server's document root (for XAMPP, `htdocs`).
+3. Copy `.env.example` to `.env` if you do not already have a local `.env` file. Configure `DB_HOST`, `DB_USER`, `DB_PASS`, and `DB_NAME`. The example defaults to the database name `hustle1`.
+4. Configure the SMTP values in `.env` to enable email-based OTP and password recovery.
+5. Create the configured database and import a populated Hustle Friends database schema before opening the application. **The `database.sql` file in this repository is currently empty**, so the schema must be supplied separately.
+6. Open the project in your browser. For example, if the folder is `htdocs/PhpProjects/Hustle`, use `http://localhost/PhpProjects/Hustle/`.
 
-Copy `.env.example` to `.env` and set the database and SMTP values for your environment. Keep `.env` private; it is excluded from Git.
+Keep `.env` private and do not commit real database or SMTP credentials.
 
-⚠️ DISCLAIMER:
+## Project structure
 
-This project is for academic purposes only. Hustle Friends Co. and the branding materials used in our research are properties of their respective owners. This is a student prototype and does not represent a commercially deployed application.
+```text
+auth/       Login, registration, OTP verification, and password recovery
+client/     Client dashboard, memberships, appointments, and transactions
+staff/      Walk-in POS, inventory, bookings, payment history, and settings
+owner/      User and membership management, reports, and operations
+admin/      Administrative dashboard
+sections/   Public landing-page sections
+includes/   Shared landing-page layout
+config/     Database, environment, and SMTP configuration
+```
+
+## Disclaimer
+
+This project is an academic prototype and is not a commercially deployed application. Hustle Friends Co. and any associated branding materials belong to their respective owners.
