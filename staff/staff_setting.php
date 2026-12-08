@@ -176,7 +176,7 @@ $page_title = "SETTINGS ® HUSTLE FRIENDS";
                     <i class="bx bx-chevron-right text-2xl text-black/20 dark:text-white/20 group-hover:text-accent group-hover:translate-x-1 transition-all"></i>
                 </a>
 
-                <a href="../auth/forgot_Password.php" class="glass-panel rounded-3xl p-5 sm:p-8 flex items-center gap-4 sm:gap-6 hover:-translate-y-1 hover:border-red-500/40 dark:hover:border-red-500/40 hover:shadow-[0_15px_40px_-15px_rgba(239,68,68,0.2)] transition-all duration-300 group">
+                <a href="staff_forgotpassword.php" class="glass-panel rounded-3xl p-5 sm:p-8 flex items-center gap-4 sm:gap-6 hover:-translate-y-1 hover:border-red-500/40 dark:hover:border-red-500/40 hover:shadow-[0_15px_40px_-15px_rgba(239,68,68,0.2)] transition-all duration-300 group">
                     <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/5 dark:border-white/5 flex items-center justify-center shrink-0 group-hover:bg-red-500/10 group-hover:text-red-500 transition-colors">
                         <i class="bx bx-lock-open-alt text-2xl sm:text-3xl text-black/60 dark:text-white/60 group-hover:text-red-500 transition-colors"></i>
                     </div>
