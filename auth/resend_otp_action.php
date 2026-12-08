@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/partials/flash.php';
 include(__DIR__ . '/../config/db.php');
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -48,7 +49,8 @@ if (isset($_GET['type'])) {
                         <p>This code is valid for 10 minutes only.</p>
                     </div>";
                     $mail->send();
-                    echo "<script>alert('A new OTP has been sent to your email.'); window.location.href='verify_otp.php';</script>";
+                    auth_flash('success', 'New code sent!', 'Check your email for the new code.');
+                    header("Location: verify_otp.php");
                 } else {
                     $mail->Subject = 'Reset Your Hustle Friends Password (Resend)';
                     $mail->Body = "
@@ -59,16 +61,20 @@ if (isset($_GET['type'])) {
                         <p>This code is valid for 10 minutes only.</p>
                     </div>";
                     $mail->send();
-                    echo "<script>alert('A new OTP has been sent to your email.'); window.location.href='verify_reset_otp.php';</script>";
+                    auth_flash('success', 'New code sent!', 'Check your email for the new code.');
+                    header("Location: verify_reset_otp.php");
                 }
                 exit();
             } catch (Exception $e) {
-                echo "<script>alert('Failed to send OTP. Please try again.'); window.history.back();</script>";
+                auth_flash('error', "Couldn't send a new code", 'Please try again.');
+                header("Location: " . ($type === 'reset' ? 'verify_reset_otp.php' : 'verify_otp.php'));
+                exit();
             }
         }
     }
 }
 // Kung may error o pinilit i-access ang file
-echo "<script>alert('Invalid request.'); window.history.back();</script>";
+auth_flash('error', 'Session ended', 'Your session has ended. Please start over.');
+header("Location: login.php");
 exit();
 ?>

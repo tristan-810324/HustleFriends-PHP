@@ -35,6 +35,16 @@ if ($selected_month !== 'all') {
     $where_mem .= " AND MONTH(um.created_at) = '$selected_month'";
 }
 
+// ONLINE PAYMENTS (PayMongo) as a source for the history
+require_once("../config/payments.php");
+ensure_payments_table($conn);
+$where_pay = "WHERE p.status = 'paid' AND YEAR(p.paid_at) = '$selected_year'";
+if ($selected_month !== 'all') {
+    $where_pay .= " AND MONTH(p.paid_at) = '$selected_month'";
+}
+$sql_pay_main = "SELECT CONCAT('O-', p.id) as display_id, p.id as raw_id, COALESCE(u.username, 'Unknown Client') as client_name, p.amount as total_amount, p.amount as cash_received, p.paid_at as created_at, CONCAT('Online (', COALESCE(p.payment_method, 'PayMongo'), ')') as payment_method, CONCAT(p.description, '::N/A::', p.amount) as items_detailed FROM payments p LEFT JOIN users u ON p.user_id = u.id $where_pay";
+$sql_excel_pay = "SELECT CONCAT('O-', p.id) as display_id, COALESCE(u.username, 'Unknown Client') as client_name, CONCAT('Online (', COALESCE(p.payment_method, 'PayMongo'), ')') as payment_method, p.amount as total_amount, p.amount as cash_received, p.paid_at as created_at, p.description as items_excel_detailed FROM payments p LEFT JOIN users u ON p.user_id = u.id $where_pay";
+$sql_word_pay = "SELECT CONCAT('O-', p.id) as display_id, COALESCE(u.username, 'Unknown Client') as client_name, CONCAT('Online (', COALESCE(p.payment_method, 'PayMongo'), ')') as payment_method, p.amount as total_amount, p.amount as cash_received, p.paid_at as created_at, p.description as items_word_summary FROM payments p LEFT JOIN users u ON p.user_id = u.id $where_pay";
 // Check para sa size column
 $check_column = $conn->query("SHOW COLUMNS FROM `sale_details` LIKE 'size'");
 $has_size_column = ($check_column && $check_column->num_rows > 0);
@@ -61,7 +71,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'export_excel') {
     $sql_excel_mem = "SELECT CONCAT('M-', um.id) as display_id, COALESCE(u.username, 'Unknown Client') as client_name, 'VIP Membership' as payment_method, COALESCE(mp.price, 0) as total_amount, COALESCE(mp.price, 0) as cash_received, um.created_at, CONCAT(um.plan_name, ' (₱', COALESCE(mp.price, 0), ')') as items_excel_detailed FROM user_memberships um LEFT JOIN users u ON um.user_id = u.id LEFT JOIN membership_plans mp ON um.plan_id = mp.id $where_mem";
 
     if ($selected_type === 'all') {
-        $sql_excel = "$sql_excel_sales UNION ALL $sql_excel_mem ORDER BY created_at DESC";
+        $sql_excel = "$sql_excel_sales UNION ALL $sql_excel_mem UNION ALL $sql_excel_pay ORDER BY created_at DESC";
     } elseif ($selected_type === 'membership') {
         $sql_excel = "$sql_excel_mem ORDER BY created_at DESC";
     } else {
@@ -122,7 +132,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'export_word') {
     $sql_word_mem = "SELECT CONCAT('M-', um.id) as display_id, COALESCE(u.username, 'Unknown Client') as client_name, 'VIP Membership' as payment_method, COALESCE(mp.price, 0) as total_amount, COALESCE(mp.price, 0) as cash_received, um.created_at, CONCAT(um.plan_name, ' (₱', COALESCE(mp.price, 0), ')') as items_word_summary FROM user_memberships um LEFT JOIN users u ON um.user_id = u.id LEFT JOIN membership_plans mp ON um.plan_id = mp.id $where_mem";
 
     if ($selected_type === 'all') {
-        $sql_word = "$sql_word_sales UNION ALL $sql_word_mem ORDER BY created_at DESC";
+        $sql_word = "$sql_word_sales UNION ALL $sql_word_mem UNION ALL $sql_word_pay ORDER BY created_at DESC";
     } elseif ($selected_type === 'membership') {
         $sql_word = "$sql_word_mem ORDER BY created_at DESC";
     } else {
@@ -213,7 +223,7 @@ $sql_mem_main = "SELECT CONCAT('M-', um.id) as display_id, um.id as raw_id, COAL
         $where_mem";
 
 if ($selected_type === 'all') {
-    $sql = "$sql_sales_main UNION ALL $sql_mem_main ORDER BY created_at DESC";
+    $sql = "$sql_sales_main UNION ALL $sql_mem_main UNION ALL $sql_pay_main ORDER BY created_at DESC";
 } elseif ($selected_type === 'membership') {
     $sql = "$sql_mem_main ORDER BY created_at DESC";
 } else {
@@ -409,10 +419,6 @@ if ($notif_query) {
 
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Management</p>
             
-            <a href="owner_editmembership.php" class="nav-link">
-                <i class='bx bx-id-card text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Edit Membership Plan</span>
-            </a>
             <a href="owner_management.php" class="nav-link">
                 <i class='bx bx-group text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Staff Management</span>

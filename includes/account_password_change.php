@@ -260,115 +260,72 @@ $settings_url = $required_role . '_setting.php';
 $is_verifying = isset($_SESSION[$challenge_key]);
 ?>
 <!DOCTYPE html>
-<html lang="en" class="h-full">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8') ?></title>
-    <script>
-        if (localStorage.getItem('color-theme') === 'dark' ||
-            (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-    <link href="../public/assets/css/app.css" rel="stylesheet" />
-    <link href="../public/assets/css/forms.css" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        accent: "#C6A664",
-                        darker: "#0A0A0A",
-                    },
-                    fontFamily: {
-                        display: ["Bebas Neue", "cursive"],
-                        body: ["Poppins", "sans-serif"],
-                    },
-                },
-            },
-        };
-    </script>
-    <style type="text/tailwindcss">
-        @layer base {
-            body { @apply font-body bg-[#F4F5F7] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500; }
-        }
-        .text-stroke { -webkit-text-stroke: 1px rgba(0,0,0,0.2); color: transparent; }
-        .dark .text-stroke { -webkit-text-stroke: 1.5px rgba(255,255,255,0.35); color: transparent; }
-    </style>
-</head>
-<body class="min-h-screen">
-    <main class="flex min-h-screen flex-col lg:flex-row">
-        <section class="relative hidden overflow-hidden border-r border-white/10 bg-darker lg:flex lg:w-1/2 xl:w-3/5">
-            <img src="../public/assets/img/background.png" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30" />
-            <div class="absolute inset-0 bg-gradient-to-tr from-darker via-darker/50 to-transparent"></div>
-            <div class="relative z-10 flex min-h-screen w-full flex-col justify-between p-12 xl:p-16">
-                <a href="../index.php" aria-label="Hustle Friends home">
-                    <img src="../public/assets/img/HustleLogoBlack.png" alt="Hustle Friends" class="h-12 w-auto invert" />
-                </a>
-                <div>
-                    <p class="mb-4 text-[10px] font-bold uppercase tracking-[0.4em] text-accent">Account Security</p>
-                    <h1 class="font-display text-7xl uppercase leading-[0.9] text-white xl:text-8xl">
-                        Protect<br /><span class="text-accent">Your Access.</span>
-                    </h1>
-                    <p class="mt-6 max-w-md text-sm leading-relaxed text-white/50">
-                        Verify your current password and confirm the change with a one-time code sent to your account email.
-                    </p>
-                </div>
-                <p class="text-[9px] uppercase tracking-[0.4em] text-white/30">Hustle Friends Co. ® 2026</p>
-            </div>
-        </section>
+<html lang="en">
+<?php include __DIR__ . '/../auth/partials/head.php'; ?>
 
-        <section class="flex min-h-screen w-full items-center justify-center bg-white px-6 py-24 transition-colors duration-500 dark:bg-[#0F0F0F] md:px-12 lg:w-1/2 xl:w-2/5">
-            <div class="w-full max-w-md">
-                <a href="<?= htmlspecialchars($settings_url, ENT_QUOTES, 'UTF-8') ?>" class="mb-10 inline-flex items-center gap-2 text-xs font-semibold text-black/50 transition-colors hover:text-accent dark:text-white/50">
-                    <i class="bx bx-left-arrow-alt text-xl"></i>
-                    Back to settings
-                </a>
+<body>
+<div class="auth-shell">
 
-                <div class="mb-8">
-                    <div class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-                        <i class="bx bx-lock-alt text-2xl"></i>
-                    </div>
-                    <h2 class="font-display text-4xl uppercase tracking-tight text-black dark:text-white md:text-5xl">
-                        <?= $is_verifying ? 'Verify ' : 'Change ' ?><span class="italic text-stroke">Password</span>
+    <?php
+    $brand = [
+        'eyebrow' => 'Account Security',
+        'title'   => 'Protect<br><span class="text-accent">Your Access.</span>',
+        'text'    => 'Verify your current password and confirm the change with a one-time code sent to your account email.',
+        'chips'   => ['Email code', '10 minutes', 'Secure'],
+        'foot'    => 'Hustle Friends Co. · 2026',
+    ];
+    include __DIR__ . '/../auth/partials/brand.php';
+    ?>
+
+    <main class="auth-main">
+        <!-- Top bar: back to settings + theme toggle -->
+        <div class="absolute inset-x-6 top-8 z-10 flex items-center justify-between sm:inset-x-12 sm:top-10 lg:inset-x-14 lg:top-12 xl:inset-x-20">
+            <a href="<?= htmlspecialchars($settings_url, ENT_QUOTES, 'UTF-8') ?>"
+               class="flex h-10 items-center gap-1.5 rounded-full border border-black/10 bg-[#FFFCF5] px-4 text-[10px] font-bold uppercase tracking-[0.16em] text-black/65 shadow-sm transition-colors hover:border-accent/50 hover:text-accent dark:border-white/10 dark:bg-white/[0.04] dark:text-white/65">
+                <i class='bx bx-left-arrow-alt text-base'></i> Settings
+            </a>
+        </div>
+
+        <div class="auth-body">
+            <div class="auth-card">
+
+                <header class="auth-head">
+                    <p class="auth-eyebrow"><?= $is_verifying ? 'Step 2 of 2' : 'Step 1 of 2' ?></p>
+                    <h2 class="auth-title">
+                        <?= $is_verifying ? 'Verify' : 'Change' ?> <span class="outline">Password</span>
                     </h2>
-                    <p class="mt-3 text-sm leading-relaxed text-black/50 dark:text-white/40">
+                    <p class="auth-sub">
                         <?php if ($is_verifying): ?>
                             Enter the six-digit code sent to your registered email to finish changing your password.
                         <?php else: ?>
                             Confirm your current password and choose a new one. We will email you a code before saving the change.
                         <?php endif; ?>
                     </p>
-                </div>
+                </header>
 
-                <?php if ($error_message !== ''): ?>
-                    <div role="alert" class="mb-6 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-600 dark:text-red-400">
-                        <?= htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8') ?>
-                    </div>
-                <?php endif; ?>
+                <?php
+                $alert = $error_message !== '' ? ['type' => 'error', 'title' => "Couldn't change your password", 'message' => $error_message] : null;
+                include __DIR__ . '/../auth/partials/alert.php';
+                ?>
 
                 <?php if ($is_verifying): ?>
-                    <form method="post" class="space-y-5">
+                    <form method="post" class="auth-stack">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['password_change_csrf'], ENT_QUOTES, 'UTF-8') ?>" />
                         <input type="hidden" name="action" value="verify" />
-                        <label for="otp" class="block text-[10px] font-bold uppercase tracking-[0.2em] text-accent">Email verification code</label>
-                        <input id="otp" name="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required
-                            class="w-full rounded-2xl border border-black/10 bg-black/[0.03] px-5 py-4 text-center text-2xl font-bold tracking-[0.5em] text-black outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
-                            aria-describedby="otp-help" />
-                        <p id="otp-help" class="text-xs text-black/40 dark:text-white/40">The code expires in 10 minutes. You have up to 5 attempts.</p>
-                        <button type="submit" class="w-full rounded-2xl bg-black px-5 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:opacity-90 dark:bg-accent dark:text-black">
-                            Verify &amp; update password
-                        </button>
+
+                        <div>
+                            <label for="otp" class="field-label">Email verification code</label>
+                            <div class="field">
+                                <span class="field-icon"><i class='bx bx-shield-quarter'></i></span>
+                                <input id="otp" name="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required
+                                       class="field-input tracking-[0.4em] text-center font-bold" placeholder="000000" aria-describedby="otp-help">
+                            </div>
+                            <p id="otp-help" class="mt-2 text-xs text-black/45 dark:text-white/40">The code expires in 10 minutes. You have up to 5 attempts.</p>
+                        </div>
+
+                        <button type="submit" class="btn-submit mt-2">Verify &amp; update password</button>
                     </form>
+
                     <form method="post" class="mt-3">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['password_change_csrf'], ENT_QUOTES, 'UTF-8') ?>" />
                         <input type="hidden" name="action" value="cancel" />
@@ -376,37 +333,58 @@ $is_verifying = isset($_SESSION[$challenge_key]);
                             Cancel password change
                         </button>
                     </form>
+
                 <?php else: ?>
-                    <form method="post" class="space-y-5">
+                    <form method="post" class="auth-stack">
                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['password_change_csrf'], ENT_QUOTES, 'UTF-8') ?>" />
                         <input type="hidden" name="action" value="start" />
+
                         <div>
-                            <label for="current_password" class="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-accent">Current password</label>
-                            <input id="current_password" name="current_password" type="password" autocomplete="current-password" required
-                                class="w-full rounded-2xl border border-black/10 bg-black/[0.03] px-5 py-4 text-sm text-black outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white" />
+                            <label for="current_password" class="field-label">Current password</label>
+                            <div class="field">
+                                <span class="field-icon"><i class='bx bx-lock-alt'></i></span>
+                                <input id="current_password" name="current_password" type="password" autocomplete="current-password" required
+                                       class="field-input" placeholder="Enter your current password">
+                                <button type="button" class="field-toggle" data-toggle-password="current_password" aria-label="Show or hide password">
+                                    <i class='bx bx-hide'></i>
+                                </button>
+                            </div>
                         </div>
+
                         <div>
-                            <label for="new_password" class="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-accent">New password</label>
-                            <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required
-                                class="w-full rounded-2xl border border-black/10 bg-black/[0.03] px-5 py-4 text-sm text-black outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white" />
-                            <p class="mt-2 text-xs text-black/40 dark:text-white/40">Use 8–72 characters.</p>
+                            <label for="new_password" class="field-label">New password</label>
+                            <div class="field">
+                                <span class="field-icon"><i class='bx bx-key'></i></span>
+                                <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required
+                                       class="field-input" placeholder="8–72 characters">
+                                <button type="button" class="field-toggle" data-toggle-password="new_password" aria-label="Show or hide password">
+                                    <i class='bx bx-hide'></i>
+                                </button>
+                            </div>
                         </div>
+
                         <div>
-                            <label for="confirm_password" class="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-accent">Confirm new password</label>
-                            <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required
-                                class="w-full rounded-2xl border border-black/10 bg-black/[0.03] px-5 py-4 text-sm text-black outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 dark:border-white/10 dark:bg-white/[0.04] dark:text-white" />
+                            <label for="confirm_password" class="field-label">Confirm new password</label>
+                            <div class="field">
+                                <span class="field-icon"><i class='bx bx-check-shield'></i></span>
+                                <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required
+                                       class="field-input" placeholder="Re-enter your new password">
+                                <button type="button" class="field-toggle" data-toggle-password="confirm_password" aria-label="Show or hide password">
+                                    <i class='bx bx-hide'></i>
+                                </button>
+                            </div>
                         </div>
-                        <button type="submit" class="w-full rounded-2xl bg-black px-5 py-4 text-xs font-bold uppercase tracking-[0.2em] text-white transition hover:opacity-90 dark:bg-accent dark:text-black">
-                            Send verification code
-                        </button>
+
+                        <button type="submit" class="btn-submit mt-2">Send verification code</button>
                     </form>
                 <?php endif; ?>
-
-                <p class="mt-8 border-t border-black/5 pt-5 text-center text-[10px] uppercase tracking-[0.2em] text-black/30 dark:border-white/10 dark:text-white/30">
-                    Hustle Friends Co. ® 2026
-                </p>
             </div>
-        </section>
+        </div>
+
+        <p class="auth-copy">Hustle Friends Co. &copy; 2026</p>
     </main>
+</div>
+
+<script src="../public/assets/js/auth.js"></script>
 </body>
 </html>

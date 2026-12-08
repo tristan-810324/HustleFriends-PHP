@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/partials/flash.php';
 include(__DIR__ . '/../config/db.php');
 
 // Security check: Dapat galing ka sa OTP verification
@@ -17,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = $_SESSION['reset_email'];
 
     if ($new_pass !== $confirm_pass) {
-        $error_message = "Passcodes do not match. Please try again.";
+        $error_message = "Passcodes don't match.";
     } elseif (strlen($new_pass) < 6) {
         $error_message = "Passcode must be at least 6 characters.";
     } else {
@@ -34,10 +35,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             unset($_SESSION['otp_verified']);
             unset($_SESSION['reset_otp_attempts']);
             
-            echo "<script>alert('Passcode Updated Successfully! You can now log in.'); window.location.href='login.php';</script>";
+            auth_flash('success', 'Passcode updated!', 'You can now sign in with your new passcode.');
+            header("Location: login.php");
             exit();
         } else {
-            $error_message = "Something went wrong. Please try again later.";
+            error_log('Passcode update failed: ' . $conn->error);
+            $error_message = "We couldn't update your passcode. Please try again.";
         }
     }
 }
@@ -75,12 +78,10 @@ $page_title = "NEW IDENTITY ® HUSTLE FRIENDS";
                     <p class="auth-sub">Set a strong and memorable passcode to secure your account.</p>
                 </header>
 
-                <?php if ($error_message): ?>
-                <div role="alert" class="auth-alert">
-                    <i class='bx bx-error-circle'></i>
-                    <span><?php echo htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8'); ?></span>
-                </div>
-                <?php endif; ?>
+                <?php
+                $alert = !empty($error_message) ? ['type' => 'error', 'title' => "Couldn't update your passcode", 'message' => $error_message] : auth_flash_take();
+                include __DIR__ . '/partials/alert.php';
+                ?>
 
                 <form action="" method="POST" class="auth-stack">
                     <div>

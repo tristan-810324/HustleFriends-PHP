@@ -266,7 +266,7 @@ $profile_pic_path = ($profile_filename !== 'default.png' && is_file(__DIR__ . '/
     </script>
     <style type="text/tailwindcss">
         @layer base {
-            body { @apply font-body bg-[#F4F5F7] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
+            body { @apply font-body bg-[#F6F3EC] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
         }
         .glass-panel { @apply bg-white/60 dark:bg-panel/60 backdrop-blur-2xl border border-white/40 dark:border-white/5 shadow-xl; }
         ::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -279,44 +279,10 @@ $profile_pic_path = ($profile_filename !== 'default.png' && is_file(__DIR__ . '/
     </style>
 </head>
 <body class="flex flex-col lg:flex-row h-screen">
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:relative lg:translate-x-0 transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-black/10 dark:border-white/5 bg-white dark:bg-[#0F0F0F] shrink-0">
-        <div class="p-8 flex justify-between items-center shrink-0">
-            <img src="../public/assets/img/HustleLogoBlack.png" alt="Logo" class="h-8 w-auto dark:invert opacity-90">
-            <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent" aria-label="Close navigation"><i class="bx bx-x"></i></button>
-        </div>
-        <nav class="flex-1 overflow-y-auto pb-10">
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3">Staff Menu</p>
-            <a href="staff_dashboard.php" class="nav-link"><i class="bx bxs-grid-alt text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Staff Home</span></a>
-            <a href="staff_managebooking.php" class="nav-link"><i class="bx bx-calendar-event text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Manage Bookings</span></a>
-            <a href="staff_pos.php" class="nav-link"><i class="bx bx-wallet text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Walkin Payment</span></a>
-            <a href="staff_inventory.php" class="nav-link"><i class="bx bx-package text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Inventory</span></a>
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Sales &amp; Reports</p>
-            <a href="staff_paymenthistory.php" class="nav-link"><i class="bx bx-receipt text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span></a>
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">System</p>
-            <a href="staff_messages.php" class="nav-link"><i class="bx bx-envelope text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Messages</span></a>
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Profile Settings</p>
-            <a href="staff_setting.php" class="nav-link active" aria-current="page"><i class="bx bx-cog text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Settings</span></a>
-        </nav>
-        <div class="p-8 border-t border-black/10 dark:border-white/5 shrink-0">
-            <a href="../auth/logout.php" class="flex items-center gap-4 text-red-600 hover:text-red-500 transition-colors uppercase tracking-[0.2em] text-[10px] font-bold group">
-                <i class="bx bx-log-out-circle text-xl group-hover:-translate-x-1 transition-transform"></i> Sign Out
-            </a>
-        </div>
-    </aside>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <main class="flex-1 flex flex-col min-w-0 h-full relative">
-        <header class="h-20 shrink-0 border-b border-black/5 dark:border-white/5 bg-white/70 dark:bg-[#0A0A0A]/70 backdrop-blur-xl flex items-center justify-between px-6 md:px-12 z-40 sticky top-0">
-            <div class="flex items-center gap-4">
-                <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent" aria-label="Open navigation"><i class="bx bx-menu-alt-left"></i></button>
-                <div class="flex flex-col">
-                    <span class="text-[8px] uppercase tracking-[0.4em] text-accent font-bold mb-[-2px]">Account</span>
-                    <h1 class="text-lg md:text-xl font-display tracking-wide text-black dark:text-white uppercase">My <span class="text-black/40 dark:text-white/40">Profile</span></h1>
-                </div>
-            </div>
-            <a href="staff_notif.php" aria-label="Open notifications" class="w-10 h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-black/60 hover:text-accent dark:text-white/60 dark:hover:text-accent transition-all bg-white dark:bg-[#121212] shadow-sm">
-                <i class="bx bx-bell text-lg"></i>
-            </a>
-        </header>
+        <?php include __DIR__ . '/partials/topbar.php'; ?>
 
         <div class="flex-1 overflow-y-auto p-4 md:p-10 lg:p-12 relative">
             <div class="absolute top-0 right-0 w-[300px] h-[300px] bg-accent/5 rounded-full blur-[80px] pointer-events-none"></div>
@@ -339,7 +305,7 @@ $profile_pic_path = ($profile_filename !== 'default.png' && is_file(__DIR__ . '/
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 animate-fade-in-up anim-delay-100 max-w-7xl">
                 <div class="lg:col-span-5 relative">
-                    <div class="bg-white dark:bg-[#121212] rounded-[2rem] overflow-hidden shadow-xl border border-black/5 dark:border-white/5 flex flex-col h-full relative">
+                    <div class="bg-[#FFFCF5] dark:bg-[#121212] rounded-[2rem] overflow-hidden shadow-xl border border-black/5 dark:border-white/5 flex flex-col h-full relative">
                         <div class="h-40 w-full bg-gradient-to-b from-[#C6A664] to-[#2a2a2a] relative">
                             <div class="absolute top-5 right-5 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-[9px] text-white font-bold tracking-widest uppercase border border-white/30 shadow-sm">STAFF MEMBER</div>
                         </div>
@@ -347,7 +313,7 @@ $profile_pic_path = ($profile_filename !== 'default.png' && is_file(__DIR__ . '/
                             <?php if ($profile_pic_path): ?>
                                 <img id="profileAvatar" src="<?php echo htmlspecialchars($profile_pic_path, ENT_QUOTES, 'UTF-8'); ?>" alt="Profile Image" onclick="openLightbox()" class="w-36 h-36 rounded-full border-[6px] border-white dark:border-[#121212] object-cover bg-black/10 shadow-lg cursor-pointer transition-transform hover:scale-105">
                             <?php else: ?>
-                                <div class="w-36 h-36 rounded-full border-[6px] border-white dark:border-[#121212] bg-[#F0F2F5] dark:bg-[#1A1A1A] flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:scale-105" onclick="openLightbox()">
+                                <div class="w-36 h-36 rounded-full border-[6px] border-white dark:border-[#121212] bg-[#F6F3EC] dark:bg-[#1A1A1A] flex items-center justify-center shadow-lg cursor-pointer transition-transform hover:scale-105" onclick="openLightbox()">
                                     <i id="avatar-icon" class="bx bx-user text-6xl opacity-30"></i>
                                     <img id="profileAvatar" src="" alt="Profile Image" class="w-full h-full object-cover hidden rounded-full">
                                 </div>
@@ -417,7 +383,7 @@ $profile_pic_path = ($profile_filename !== 'default.png' && is_file(__DIR__ . '/
         <button type="button" class="absolute top-6 right-6 text-white hover:text-accent text-4xl transition-colors focus:outline-none" aria-label="Close image">&times;</button>
         <img id="lightboxImage" src="" alt="Zoomed profile" class="max-w-[90%] max-h-[90%] object-contain rounded-2xl shadow-2xl scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
     </div>
-    <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[200] translate-y-20 opacity-0 transition-all duration-300 bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 shadow-2xl rounded-2xl p-4 flex items-center gap-3">
+    <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-[200] translate-y-20 opacity-0 transition-all duration-300 bg-[#FFFCF5] dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 shadow-2xl rounded-2xl p-4 flex items-center gap-3">
         <div class="toast-icon-box w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-500 shrink-0"><i class="toast-icon bx bx-check text-2xl"></i></div>
         <div><h4 id="toastTitle" class="text-xs font-bold text-black dark:text-white uppercase tracking-wider">Update Successful</h4><p id="toastMessage" class="text-[10px] text-black/50 dark:text-white/40 font-medium mt-0.5">Your changes have been saved.</p></div>
     </div>

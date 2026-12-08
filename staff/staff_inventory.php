@@ -123,7 +123,7 @@ $result = $conn->query($sql);
 
     <style type="text/tailwindcss">
         @layer base {
-            body { @apply font-body bg-[#F0F2F5] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-hidden; }
+            body { @apply font-body bg-[#F6F3EC] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-hidden; }
         }
         
         .text-stroke { -webkit-text-stroke: 1px rgba(0,0,0,0.5); color: transparent; }
@@ -131,7 +131,7 @@ $result = $conn->query($sql);
         
 
         .inventory-card {
-            @apply bg-white dark:bg-[#151515] rounded-[2.5rem] border-2 border-black/[0.05] dark:border-white/5 overflow-hidden shadow-2xl;
+            @apply bg-[#FFFCF5] dark:bg-[#151515] rounded-[2.5rem] border-2 border-black/[0.05] dark:border-white/5 overflow-hidden shadow-2xl;
         }
 
         .size-tag {
@@ -140,7 +140,7 @@ $result = $conn->query($sql);
 
         /* Dropdown Styling */
         .dropdown-content {
-            @apply absolute right-0 mt-2 w-56 origin-top-right rounded-2xl bg-white dark:bg-[#151515] 
+            @apply absolute right-0 mt-2 w-56 origin-top-right rounded-2xl bg-[#FFFCF5] dark:bg-[#151515] 
                    shadow-2xl ring-1 ring-black/5 dark:ring-white/5 focus:outline-none z-50 
                    opacity-0 scale-95 pointer-events-none transition-all duration-300;
         }
@@ -164,7 +164,7 @@ $result = $conn->query($sql);
         .dark * { scrollbar-color: rgba(255,255,255,0.1) transparent; }
 
         /* --- TABLE SCROLLBAR & STICKY HEADER --- */
-        .sticky-head thead { @apply sticky top-0 z-10 bg-white dark:bg-[#151515] shadow-sm border-b border-black/5 dark:border-white/5; }
+        .sticky-head thead { @apply sticky top-0 z-10 bg-[#FFFCF5] dark:bg-[#151515] shadow-sm border-b border-black/5 dark:border-white/5; }
         
         /* FIX PARA HINDI SUMAGASA ANG SCROLLBAR SA ROUNDED CORNERS NG TABLE */
         .scrollable-table::-webkit-scrollbar-track {
@@ -180,103 +180,10 @@ $result = $conn->query($sql);
 
 <body class="flex flex-col lg:flex-row h-screen">
 
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:relative lg:translate-x-0 transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-black/10 dark:border-white/5 bg-white dark:bg-[#0F0F0F]">
-        <div class="p-8 flex justify-between items-center shrink-0">
-            <img src="../public/assets/img/HustleLogoBlack.png" alt="Logo" class="h-8 w-auto dark:invert opacity-90">
-            <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent"><i class='bx bx-x'></i></button>
-        </div>
-
-        <nav class="flex-1 overflow-y-auto pb-10 custom-scrollbar">
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-4">Staff Menu</p>
-            <a href="staff_dashboard.php" class="nav-link"><i class='bx bxs-grid-alt text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Staff Home</span></a>
-            <a href="staff_managebooking.php" class="nav-link"><i class='bx bx-calendar-event text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Manage Bookings</span></a>
-            <a href="staff_pos.php" class="nav-link"><i class='bx bx-wallet text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Walkin Payment</span></a>
-            <a href="staff_inventory.php" class="nav-link active"><i class='bx bx-package text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Inventory</span></a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Sales & Reports</p>
-            <a href="staff_paymenthistory.php" class="nav-link"><i class='bx bx-receipt text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span></a>
-            
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">System</p>
-            <a href="staff_notif.php" class="nav-link"><i class='bx bx-bell text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span></a>
-            <a href="staff_messages.php" class="nav-link"><i class='bx bx-envelope text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Messages</span></a>
-            <a href="staff_setting.php" class="nav-link"><i class='bx bx-cog text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Settings</span></a>
-        </nav>
-
-        <div class="p-8 border-t border-black/10 dark:border-white/5 shrink-0">
-            <a href="../auth/logout.php" class="flex items-center gap-4 text-red-600 hover:text-red-500 transition-colors uppercase tracking-[0.2em] text-[10px] font-bold group">
-                <i class='bx bx-power-off text-xl group-hover:-translate-x-1 transition-transform'></i> Log out
-            </a>
-        </div>
-    </aside>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <main class="flex-1 flex flex-col min-w-0 h-full relative">
-        <header class="h-16 shrink-0 border-b border-black/10 dark:border-white/5 bg-white/90 dark:bg-[#0F0F0F]/80 backdrop-blur-md flex items-center justify-between px-6 md:px-10 z-[60]">
-            <div class="flex items-center gap-4">
-                <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent"><i class='bx bx-menu-alt-left'></i></button>
-                <h1 class="text-xl font-display text-black dark:text-white uppercase tracking-tight">Staff <span class="italic text-stroke">Terminal</span></h1>
-            </div>
-            
-            <div class="flex items-center gap-4 md:gap-5">
-                <div id="notifBtnContainer" class="relative">
-                    <button onclick="toggleNotif()" class="w-9 h-9 md:w-10 md:h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-black/60 hover:text-accent dark:text-white/60 dark:hover:text-accent transition-all bg-white dark:bg-[#121212] shadow-sm hover:shadow-md relative group">
-                        <i id="bellIcon" class='bx bx-bell text-base md:text-lg <?php echo ($unread_count > 0) ? "animate-bell" : ""; ?>'></i>
-                        <span id="globalNotifBadge" class="<?php echo ($unread_count > 0) ? '' : 'hidden'; ?> absolute top-0.5 right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border-[1.5px] border-white dark:border-[#121212]"></span>
-                    </button>
-
-                    <div id="notifDropdown" class="hidden absolute right-0 mt-3 w-84 sm:w-96 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden z-[60] transition-all transform scale-95 opacity-0 duration-200">
-                        <div class="p-5 border-b border-black/5 dark:border-white/5 flex justify-between items-center bg-black/[0.01] dark:bg-white/[0.01]">
-                            <h4 class="font-display tracking-wide text-black dark:text-white uppercase text-base md:text-lg">Updates</h4>
-                            <span id="dropdownCountBadge" class="<?php echo ($unread_count > 0) ? 'text-accent bg-accent/10 border-accent/20' : 'text-black/30 dark:text-white/30 bg-black/5 dark:bg-white/5 border-transparent'; ?> text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border transition-all duration-300"><?php echo $unread_count; ?> New</span>
-                        </div>
-                        
-                        <div id="notifContainer" class="max-h-[340px] overflow-y-auto custom-scrollbar divide-y divide-black/5 dark:divide-white/5 transition-all duration-300">
-                            <?php if(empty($notif_bell)): ?>
-                            <div id="emptyNotifState" class="p-8 text-center text-black/40 dark:text-white/40">
-                                <i class='bx bx-bell-off text-4xl mb-3 text-black/20 dark:text-white/20 animate-pulse'></i>
-                                <p class="text-xs uppercase tracking-wider font-medium">No alerts yet</p>
-                            </div>
-                            <?php else: ?>
-                                <?php foreach($notif_bell as $notif): ?>
-                                <div data-id="<?php echo $notif['id']; ?>" class="flex items-start justify-between gap-4 p-5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-all relative group/item <?php echo !$notif['is_unread'] ? 'opacity-60' : ''; ?>">
-                                    <div class="flex gap-4 min-w-0 flex-1">
-                                        <div class="w-10 h-10 rounded-xl <?php echo $notif['icon_bg']; ?> flex items-center justify-center shrink-0 shadow-sm <?php echo $notif['icon_color']; ?>">
-                                            <i class='bx <?php echo $notif['icon']; ?> text-xl'></i>
-                                        </div>
-                                        <div class="min-w-0 pt-0.5 flex-1">
-                                            <div class="flex items-center gap-2 flex-wrap">
-                                                <p class="text-sm font-semibold text-black dark:text-white leading-tight truncate max-w-[180px] sm:max-w-[220px]"><?php echo htmlspecialchars($notif['title']); ?></p>
-                                                <?php if($notif['is_unread']): ?>
-                                                <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0 unread-dot animate-pulse"></span>
-                                                <?php endif; ?>
-                                            </div>
-                                            <p class="text-[11px] text-black/60 dark:text-white/50 line-clamp-2 leading-relaxed mt-1 break-words"><?php echo htmlspecialchars($notif['message']); ?></p>
-                                            <p class="text-[9px] text-accent font-bold uppercase tracking-[0.1em] mt-2 flex items-center gap-1">
-                                                <i class='bx bx-time-five text-[10px]'></i> <?php echo $notif['time_ago']; ?>
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-col gap-1 items-center shrink-0">
-                                        <?php if($notif['is_unread']): ?>
-                                        <button onclick="markItemAsRead(event, this, <?php echo $notif['id']; ?>)" class="w-8 h-8 rounded-xl border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] hover:bg-green-500/10 hover:text-green-500 dark:hover:bg-green-500/20 dark:hover:text-green-400 flex items-center justify-center text-black/30 dark:text-white/30 transition-all shadow-sm group/btn tooltip" title="Mark Read">
-                                            <i class='bx bx-check text-base group-hover/btn:scale-125 transition-transform'></i>
-                                        </button>
-                                        <?php endif; ?>
-                                        <button onclick="clearDropdownItem(event, this, <?php echo $notif['id']; ?>)" class="w-8 h-8 rounded-xl border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] hover:bg-red-500/10 hover:text-red-500 dark:hover:bg-red-500/20 dark:hover:text-red-400 flex items-center justify-center text-black/30 dark:text-white/30 transition-all shadow-sm tooltip" title="Clear">
-                                            <i class='bx bx-x text-base'></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </div>
-
-                        <div class="p-4 bg-black/[0.02] dark:bg-white/[0.02] text-center hover:bg-accent/5 border-t border-black/5 dark:border-white/5 transition-colors">
-                            <a href="staff_notif.php" class="text-[10px] uppercase tracking-[0.2em] font-bold text-black/40 dark:text-white/40 hover:text-accent dark:hover:text-accent transition-colors block w-full">View All Notifications</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
+        <?php include __DIR__ . '/partials/topbar.php'; ?>
 
         <div class="flex-1 overflow-y-auto p-8 md:p-10 custom-scrollbar">
             <section class="mb-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6 animate-fade-in-up relative z-50">
@@ -287,7 +194,7 @@ $result = $conn->query($sql);
 
                 <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto relative">
                     <div class="relative inline-block text-left w-full sm:w-auto">
-                        <button onclick="toggleDropdown('mainDropdown')" class="w-full sm:w-auto flex items-center justify-between gap-4 border border-black/10 dark:border-white/10 px-8 py-4 bg-white dark:bg-[#151515] rounded-full font-bold uppercase tracking-[0.2em] text-[10px] hover:border-accent transition-all group shadow-sm">
+                        <button onclick="toggleDropdown('mainDropdown')" class="w-full sm:w-auto flex items-center justify-between gap-4 border border-black/10 dark:border-white/10 px-8 py-4 bg-[#FFFCF5] dark:bg-[#151515] rounded-full font-bold uppercase tracking-[0.2em] text-[10px] hover:border-accent transition-all group shadow-sm">
                             <span id="selectedMain">Browse Categories</span>
                             <i class='bx bx-chevron-down text-lg group-hover:text-accent'></i>
                         </button>
@@ -304,7 +211,7 @@ $result = $conn->query($sql);
                     </div>
 
                     <div id="subCategoryBar" class="hidden relative inline-block text-left w-full sm:w-auto">
-                        <button onclick="toggleDropdown('typeDropdown')" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-black/10 dark:border-white/10 px-6 py-4 bg-white dark:bg-[#151515] rounded-full font-bold uppercase tracking-[0.2em] text-[10px] hover:border-accent transition-all shadow-sm">
+                        <button onclick="toggleDropdown('typeDropdown')" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-black/10 dark:border-white/10 px-6 py-4 bg-[#FFFCF5] dark:bg-[#151515] rounded-full font-bold uppercase tracking-[0.2em] text-[10px] hover:border-accent transition-all shadow-sm">
                             <span id="selectedType">Filter by Type</span>
                             <i class='bx bx-filter-alt text-accent'></i>
                         </button>

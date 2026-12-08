@@ -62,7 +62,7 @@ $page_title = "SETTINGS ® HUSTLE FRIENDS";
 
     <style type="text/tailwindcss">
         @layer base {
-            body { @apply font-body bg-[#F4F5F7] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
+            body { @apply font-body bg-[#F6F3EC] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
         }
 
         .glass-panel { @apply bg-white/60 dark:bg-panel/60 backdrop-blur-2xl border border-white/40 dark:border-white/5 shadow-xl; }
@@ -77,49 +77,10 @@ $page_title = "SETTINGS ® HUSTLE FRIENDS";
 </head>
 
 <body class="flex flex-col lg:flex-row h-screen">
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:relative lg:translate-x-0 transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-black/10 dark:border-white/5 bg-white dark:bg-[#0F0F0F] shrink-0">
-        <div class="p-8 flex justify-between items-center shrink-0">
-            <img src="../public/assets/img/HustleLogoBlack.png" alt="Logo" class="h-8 w-auto dark:invert opacity-90">
-            <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent" aria-label="Close navigation"><i class="bx bx-x"></i></button>
-        </div>
-
-        <nav class="flex-1 overflow-y-auto pb-10">
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3">Staff Menu</p>
-            <a href="staff_dashboard.php" class="nav-link"><i class="bx bxs-grid-alt text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Staff Home</span></a>
-            <a href="staff_managebooking.php" class="nav-link"><i class="bx bx-calendar-event text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Manage Bookings</span></a>
-            <a href="staff_pos.php" class="nav-link"><i class="bx bx-wallet text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Walkin Payment</span></a>
-            <a href="staff_inventory.php" class="nav-link"><i class="bx bx-package text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Inventory</span></a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Sales &amp; Reports</p>
-            <a href="staff_paymenthistory.php" class="nav-link"><i class="bx bx-receipt text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span></a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">System</p>
-            <a href="staff_messages.php" class="nav-link"><i class="bx bx-envelope text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Messages</span></a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Profile Settings</p>
-            <a href="staff_setting.php" class="nav-link active" aria-current="page"><i class="bx bx-cog text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Settings</span></a>
-        </nav>
-
-        <div class="p-8 border-t border-black/10 dark:border-white/5 shrink-0">
-            <a href="../auth/logout.php" class="flex items-center gap-4 text-red-600 hover:text-red-500 transition-colors uppercase tracking-[0.2em] text-[10px] font-bold group">
-                <i class="bx bx-log-out-circle text-xl group-hover:-translate-x-1 transition-transform"></i> Sign Out
-            </a>
-        </div>
-    </aside>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <main class="flex-1 flex flex-col min-w-0 h-full relative">
-        <header class="h-20 shrink-0 border-b border-black/5 dark:border-white/5 bg-white/70 dark:bg-[#0A0A0A]/70 backdrop-blur-xl flex items-center justify-between px-6 md:px-12 z-40 sticky top-0">
-            <div class="flex items-center gap-4">
-                <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent" aria-label="Open navigation"><i class="bx bx-menu-alt-left"></i></button>
-                <div class="flex flex-col">
-                    <span class="text-[8px] uppercase tracking-[0.4em] text-accent font-bold mb-[-2px]">Account</span>
-                    <h1 class="text-lg md:text-xl font-display tracking-wide text-black dark:text-white uppercase">System <span class="text-black/40 dark:text-white/40">Settings</span></h1>
-                </div>
-            </div>
-            <a href="staff_notif.php" aria-label="Open notifications" class="w-10 h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-black/60 hover:text-accent dark:text-white/60 dark:hover:text-accent transition-all bg-white dark:bg-[#121212] shadow-sm">
-                <i class="bx bx-bell text-lg"></i>
-            </a>
-        </header>
+        <?php include __DIR__ . '/partials/topbar.php'; ?>
 
         <div class="flex-1 overflow-y-auto p-4 md:p-10 lg:p-12 relative">
             <div class="absolute top-0 right-0 w-[300px] h-[300px] bg-accent/5 rounded-full blur-[80px] pointer-events-none"></div>

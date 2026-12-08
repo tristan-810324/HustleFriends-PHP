@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/partials/flash.php';
 include(__DIR__ . '/../config/db.php');
 
 $error_message = '';
@@ -25,7 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($_SESSION['otp_attempts'] >= 3) { // 0, 1, 2, 3 = 4 attempts total
         unset($_SESSION['pending_email']);
         unset($_SESSION['otp_attempts']);
-        echo "<script>alert('Too many failed attempts. For security, please register again.'); window.location.href='register.php';</script>";
+        auth_flash('error', 'Too many attempts', 'Please register again to get a new code.');
+        header("Location: register.php");
         exit();
     }
 
@@ -51,11 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 unset($_SESSION['otp_attempts']);
 
                 // REDIRECT TO LOGIN: Para mag-sign in sila nang maayos
-                echo "<script>alert('Account Verified Successfully! You can now log in.'); window.location.href='login.php';</script>";
+                auth_flash('success', 'Account verified!', 'You can now sign in.');
+                header("Location: login.php");
                 exit();
             }
         } else {
-            $error_message = "The code has expired. Please request a new one.";
+            $error_message = "This code has expired. Please request a new one.";
         }
     } else {
         // Mali ang code, dagdagan ang attempts
@@ -63,11 +66,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $remaining = 4 - $_SESSION['otp_attempts'];
         
         if ($remaining > 0) {
-            $error_message = "Invalid code. You have $remaining attempts left.";
+            $error_message = "Incorrect code. {$remaining} attempt(s) left.";
         } else {
             unset($_SESSION['pending_email']);
             unset($_SESSION['otp_attempts']);
-            echo "<script>alert('Security limit reached. Please register again.'); window.location.href='register.php';</script>";
+            auth_flash('error', 'Too many attempts', 'Please register again to get a new code.');
+            header("Location: register.php");
             exit();
         }
     }
@@ -105,12 +109,10 @@ $page_title = "VERIFY ACCESS ® HUSTLE FRIENDS";
                     <p class="auth-sub">We sent a 6-digit code to <span class="accent"><?php echo htmlspecialchars($_SESSION['pending_email']); ?></span></p>
                 </header>
 
-                <?php if ($error_message): ?>
-                <div role="alert" class="auth-alert">
-                    <i class='bx bx-error-circle'></i>
-                    <span><?php echo htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8'); ?></span>
-                </div>
-                <?php endif; ?>
+                <?php
+                $alert = !empty($error_message) ? ['type' => 'error', 'title' => "Code not accepted", 'message' => $error_message] : auth_flash_take();
+                include __DIR__ . '/partials/alert.php';
+                ?>
 
                 <form action="verify_otp.php" method="POST" class="auth-stack">
                     <div class="otp-grid" id="otp-container" role="group" aria-label="6-digit verification code">

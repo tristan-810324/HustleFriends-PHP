@@ -190,3 +190,22 @@ CREATE TABLE IF NOT EXISTS `barbers` (
     PRIMARY KEY (`id`),
     KEY `idx_barbers_status_name` (`status`, `name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Online payments for appointments (PayMongo). Also created automatically by config/payments.php.
+CREATE TABLE IF NOT EXISTS `payments` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `user_id` INT UNSIGNED NOT NULL,
+    `appointment_id` INT UNSIGNED NULL,
+    `booking_id` VARCHAR(50) NULL,
+    `provider` VARCHAR(30) NOT NULL DEFAULT 'paymongo',
+    `provider_ref` VARCHAR(100) NULL,
+    `description` VARCHAR(200) NOT NULL,
+    `amount` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    `payment_method` VARCHAR(50) NULL,
+    `status` VARCHAR(20) NOT NULL DEFAULT 'pending',
+    `paid_at` DATETIME NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_payments_user` (`user_id`),
+    KEY `idx_payments_status` (`status`, `paid_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

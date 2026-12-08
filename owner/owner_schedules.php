@@ -19,6 +19,7 @@ $appointments_sql = "SELECT a.*, COALESCE(NULLIF(u.name, ''), u.username) AS cli
                     a.date AS appointment_date, a.time AS appointment_time
                     FROM appointments a 
                     LEFT JOIN users u ON a.user_id = u.id 
+                    WHERE a.status <> 'Awaiting Payment'
                     ORDER BY a.date DESC, a.time DESC";
 $appointments_res = $conn->query($appointments_sql);
 
@@ -138,10 +139,6 @@ $display_list = $appointment_list;
             </a>
 
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Management</p>
-            <a href="owner_editmembership.php" class="nav-link">
-                <i class='bx bx-id-card text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Edit Membership Plan</span>
-            </a>
             <a href="owner_management.php" class="nav-link">
                 <i class='bx bx-group text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Staff Management</span>

@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/partials/flash.php';
 include(__DIR__ . '/../config/db.php');
 
 // PHPMailer Integration
@@ -56,11 +57,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 header("Location: verify_reset_otp.php"); // Lilipat sa OTP verification
                 exit();
             } catch (Exception $e) {
-                $error_message = "Mailer Error: {$mail->ErrorInfo}";
+                error_log('Reset mailer error: ' . $mail->ErrorInfo);
+                $error_message = "We couldn't send the reset code. Please try again.";
             }
         }
     } else {
-        $error_message = "That email is not associated with any account.";
+        $error_message = "No account found with that email.";
     }
 }
 
@@ -97,12 +99,10 @@ $page_title = "RESET ACCESS ® HUSTLE FRIENDS";
                     <p class="auth-sub">Enter your registered email and we'll send you a secure code to reset your passcode.</p>
                 </header>
 
-                <?php if ($error_message): ?>
-                <div role="alert" class="auth-alert">
-                    <i class='bx bx-error-circle'></i>
-                    <span><?php echo htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8'); ?></span>
-                </div>
-                <?php endif; ?>
+                <?php
+                $alert = !empty($error_message) ? ['type' => 'error', 'title' => "Couldn't send the code", 'message' => $error_message] : auth_flash_take();
+                include __DIR__ . '/partials/alert.php';
+                ?>
 
                 <form action="" method="POST" class="auth-stack">
                     <div>

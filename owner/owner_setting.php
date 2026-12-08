@@ -237,10 +237,6 @@ $notif_bell_query->close();
             </a>
 
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Management</p>
-            <a href="owner_editmembership.php" class="nav-link">
-                <i class='bx bx-id-card text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Edit Membership</span>
-            </a>
             <a href="owner_management.php" class="nav-link">
                 <i class='bx bx-group text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Staff Management</span>

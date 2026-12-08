@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_contact'])) {
 }
 ?>
 
-<section id="contact" class="scroll-mt-24 border-t border-black/10 bg-white py-20 dark:border-white/10 dark:bg-background-dark md:py-28">
+<section id="contact" class="scroll-mt-24 border-t border-black/10 bg-[#FFFCF5] py-20 dark:border-white/10 dark:bg-background-dark md:py-28">
     <div class="mx-auto max-w-[1400px] px-6 md:px-16">
 
         <!-- Section header -->

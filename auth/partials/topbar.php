@@ -9,10 +9,6 @@ $show_home = $show_home ?? true;
     </a>
 
     <div class="auth-actions">
-        <button type="button" onclick="toggleDarkMode()" class="auth-pill" aria-label="Toggle dark mode">
-            <i class='bx bx-moon dark:hidden'></i>
-            <i class='bx bx-sun hidden dark:block'></i>
-        </button>
 
         <?php if ($show_home): ?>
         <a href="../index.php" class="auth-pill" aria-label="Back to home">

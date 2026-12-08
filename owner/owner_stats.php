@@ -138,6 +138,8 @@ if($product_res) {
 $overall_sales = "₱ " . number_format($product_total, 2);
 
 // 2. BARBERSHOP REVENUE
+require_once("../config/payments.php");
+ensure_payments_table($conn);
 $barber_total = 0;
 $barber_query = "SELECT SUM(sd.price) as total 
                  FROM sale_details sd 
@@ -148,7 +150,7 @@ $barber_query = "SELECT SUM(sd.price) as total
 $barber_res = $conn->query($barber_query);
 if($barber_res) {
     $row = $barber_res->fetch_assoc();
-    $barber_total = $row['total'] ?? 0;
+    $barber_total = ($row['total'] ?? 0) + online_paid_total($conn, "YEAR(paid_at) = '$selected_year'" . ($selected_month != '' ? " AND MONTH(paid_at) = '$selected_month'" : ""));
 }
 $barber_revenue = "₱ " . number_format($barber_total, 2);
 
@@ -303,10 +305,6 @@ if ($sales_res && $sales_res->num_rows > 0) {
             </a>
 
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Management</p>
-            <a href="owner_editmembership.php" class="nav-link">
-                <i class='bx bx-id-card text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Edit Membership Plan</span>
-            </a>
             <a href="owner_management.php" class="nav-link">
                 <i class='bx bx-group text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Staff Management</span>

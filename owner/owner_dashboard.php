@@ -18,9 +18,11 @@ $pending_bookings = 0;
 $low_stock_count = 0;
 $unread_messages = 3;
 
+require_once("../config/payments.php");
+ensure_payments_table($conn);
 // Today's Revenue
 $revenue_query = $conn->query("SELECT IFNULL(SUM(total_amount), 0) as revenue FROM sales WHERE DATE(created_at) = CURDATE()");
-if ($revenue_query) $today_revenue = $revenue_query->fetch_assoc()['revenue'];
+if ($revenue_query) $today_revenue = $revenue_query->fetch_assoc()['revenue'] + online_paid_total($conn, "DATE(paid_at) = CURDATE()");
 
 // Pending Appointments
 $booking_query = $conn->query("SELECT COUNT(id) as pending FROM appointments WHERE status = 'pending'");
@@ -220,10 +222,6 @@ if ($notif_query) {
 
             <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Management</p>
             
-            <a href="owner_editmembership.php" class="nav-link">
-                <i class='bx bx-id-card text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Edit Membership Plan</span>
-            </a>
             <a href="owner_management.php" class="nav-link">
                 <i class='bx bx-group text-xl'></i>
                 <span class="text-[11px] uppercase tracking-[0.2em]">Staff Management</span>
@@ -590,9 +588,7 @@ if ($notif_query) {
                         $sales_data = [];
                         for($i = 5; $i >= 0; $i--) {
                             $month = date('Y-m', strtotime("-$i months"));
-                            $query = $conn->query("SELECT IFNULL(SUM(total_amount), 0) as total 
-                                                   FROM sales 
-                                                   WHERE DATE_FORMAT(created_at, '%Y-%m') = '$month'");
+                            $query = $conn->query("SELECT (IFNULL((SELECT SUM(total_amount) FROM sales WHERE DATE_FORMAT(created_at, '%Y-%m') = '$month'), 0) + IFNULL((SELECT SUM(amount) FROM payments WHERE status = 'paid' AND DATE_FORMAT(paid_at, '%Y-%m') = '$month'), 0)) as total");
                             $row = $query ? $query->fetch_assoc() : ['total' => 0];
                             $sales_data[] = (float)$row['total'];
                         }

@@ -116,7 +116,7 @@ if ($logs_query) {
     </script>
     <style type="text/tailwindcss">
         @layer base {
-            body { @apply font-body bg-[#F4F5F7] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
+            body { @apply font-body bg-[#F6F3EC] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
         }
         .glass-panel { @apply bg-white/60 dark:bg-panel/60 backdrop-blur-2xl border border-white/40 dark:border-white/5 shadow-xl; }
         ::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -141,42 +141,10 @@ if ($logs_query) {
     </style>
 </head>
 <body class="flex flex-col lg:flex-row h-screen">
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:relative lg:translate-x-0 transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-black/10 dark:border-white/5 bg-white dark:bg-[#0F0F0F] shrink-0">
-        <div class="p-8 flex justify-between items-center shrink-0">
-            <img src="../public/assets/img/HustleLogoBlack.png" alt="Logo" class="h-8 w-auto dark:invert opacity-90">
-            <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent" aria-label="Close navigation"><i class="bx bx-x"></i></button>
-        </div>
-        <nav class="flex-1 overflow-y-auto pb-10">
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3">Staff Menu</p>
-            <a href="staff_dashboard.php" class="nav-link"><i class="bx bxs-grid-alt text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Staff Home</span></a>
-            <a href="staff_managebooking.php" class="nav-link"><i class="bx bx-calendar-event text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Manage Bookings</span></a>
-            <a href="staff_pos.php" class="nav-link"><i class="bx bx-wallet text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Walkin Payment</span></a>
-            <a href="staff_inventory.php" class="nav-link"><i class="bx bx-package text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Inventory</span></a>
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Sales &amp; Reports</p>
-            <a href="staff_paymenthistory.php" class="nav-link"><i class="bx bx-receipt text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span></a>
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">System</p>
-            <a href="staff_messages.php" class="nav-link"><i class="bx bx-envelope text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Messages</span></a>
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Profile Settings</p>
-            <a href="staff_setting.php" class="nav-link active" aria-current="page"><i class="bx bx-cog text-xl"></i><span class="text-[11px] uppercase tracking-[0.2em]">Settings</span></a>
-        </nav>
-        <div class="p-8 border-t border-black/10 dark:border-white/5 shrink-0">
-            <a href="../auth/logout.php" class="flex items-center gap-4 text-red-600 hover:text-red-500 transition-colors uppercase tracking-[0.2em] text-[10px] font-bold">
-                <i class="bx bx-log-out-circle text-xl"></i> Sign Out
-            </a>
-        </div>
-    </aside>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <main class="flex-1 flex flex-col min-w-0 h-full relative">
-        <header class="h-20 shrink-0 border-b border-black/5 dark:border-white/5 bg-white/70 dark:bg-[#0A0A0A]/70 backdrop-blur-xl flex items-center justify-between px-6 md:px-12 z-40 sticky top-0">
-            <div class="flex items-center gap-4">
-                <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent" aria-label="Open navigation"><i class="bx bx-menu-alt-left"></i></button>
-                <div class="flex flex-col">
-                    <span class="text-[8px] uppercase tracking-[0.4em] text-accent font-bold mb-[-2px]">Account</span>
-                    <h1 class="text-lg md:text-xl font-display tracking-wide text-black dark:text-white uppercase">Security <span class="text-black/40 dark:text-white/40">Activity Logs</span></h1>
-                </div>
-            </div>
-            <a href="staff_notif.php" aria-label="Open notifications" class="w-10 h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-black/60 hover:text-accent dark:text-white/60 dark:hover:text-accent transition-all bg-white dark:bg-[#121212] shadow-sm"><i class="bx bx-bell text-lg"></i></a>
-        </header>
+        <?php include __DIR__ . '/partials/topbar.php'; ?>
 
         <div class="flex-1 overflow-y-auto p-4 md:p-10 lg:p-12 relative">
             <div class="absolute top-0 right-0 w-[300px] h-[300px] bg-accent/5 rounded-full blur-[80px] pointer-events-none"></div>
@@ -204,7 +172,7 @@ if ($logs_query) {
                     <div class="flex items-center gap-2 w-full sm:w-auto">
                         <div class="relative w-full sm:w-auto group">
                             <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none z-10"><i class="bx bx-calendar text-lg text-black/40 dark:text-white/40 group-hover:text-accent transition-colors"></i></div>
-                            <input type="date" id="dateFilter" value="<?php echo htmlspecialchars($date_filter, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Filter activity by date" class="bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 text-black dark:text-white text-[11px] sm:text-xs font-semibold uppercase tracking-widest rounded-xl focus:ring-accent focus:border-accent block w-full pl-11 pr-4 py-3 sm:py-3.5 shadow-sm transition-all hover:border-accent/50 cursor-pointer relative" onchange="filterByDate(this.value)">
+                            <input type="date" id="dateFilter" value="<?php echo htmlspecialchars($date_filter, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Filter activity by date" class="bg-[#FFFCF5] dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 text-black dark:text-white text-[11px] sm:text-xs font-semibold uppercase tracking-widest rounded-xl focus:ring-accent focus:border-accent block w-full pl-11 pr-4 py-3 sm:py-3.5 shadow-sm transition-all hover:border-accent/50 cursor-pointer relative" onchange="filterByDate(this.value)">
                         </div>
                         <?php if ($date_filter !== ''): ?>
                             <button type="button" onclick="clearDateFilter()" class="w-11 h-11 sm:h-12 sm:w-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center shrink-0 hover:bg-red-500 hover:text-white transition-all shadow-sm group" title="Clear Filter"><i class="bx bx-x text-2xl group-hover:rotate-90 transition-transform"></i></button>
@@ -224,7 +192,7 @@ if ($logs_query) {
                 <?php else: ?>
                     <div class="space-y-4">
                         <?php foreach ($logs as $log): ?>
-                            <article class="group relative bg-white dark:bg-[#121212] border border-black/5 dark:border-white/5 rounded-[1.25rem] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:hover:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:border-accent/40 dark:hover:border-accent/40 transition-all duration-300 transform hover:-translate-y-0.5">
+                            <article class="group relative bg-[#FFFCF5] dark:bg-[#121212] border border-black/5 dark:border-white/5 rounded-[1.25rem] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:hover:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:border-accent/40 dark:hover:border-accent/40 transition-all duration-300 transform hover:-translate-y-0.5">
                                 <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-accent to-accent/20 rounded-l-[1.25rem] opacity-0 group-hover:opacity-100 transition-opacity"></div>
                                 <div class="w-12 h-12 rounded-full <?php echo htmlspecialchars($log['icon_bg'], ENT_QUOTES, 'UTF-8'); ?> border border-black/5 dark:border-white/5 flex items-center justify-center shrink-0 transition-colors">
                                     <i class="bx <?php echo htmlspecialchars($log['icon'], ENT_QUOTES, 'UTF-8'); ?> text-2xl <?php echo htmlspecialchars($log['icon_color'], ENT_QUOTES, 'UTF-8'); ?> group-hover:scale-110 transition-transform"></i>

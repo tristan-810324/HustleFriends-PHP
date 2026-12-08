@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/partials/flash.php';
 require_once("../config/db.php");
 require_once("../config/google_oauth.php");
 
@@ -16,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password   = $_POST['password'] ?? '';
 
     if (empty($identifier) || empty($password)) {
-        $error = "Please fill in all fields.";
+        $error = "Please enter your email and password.";
     } else {
         // Kunin ang user data base sa email o username
         $stmt = $conn->prepare("SELECT id, username, email, password, role, is_verified FROM users WHERE (email = ? OR username = ?) AND is_active = 1 LIMIT 1");
@@ -69,10 +70,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 $mail->send();
 
                                 $_SESSION['pending_email'] = $user['email'];
-                                echo "<script>
-                                    alert('Account not verified. Please check your email for the verification code.');
-                                    window.location.href='verify_otp.php';
-                                </script>";
+                                auth_flash('info', 'Verify your account', 'We sent a new verification code to your email.');
+                                header("Location: verify_otp.php");
                                 exit;
                             } catch (Exception $e) {
                                 error_log('Login OTP email failed.');
@@ -107,10 +106,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     exit;
                 }
             } else {
-                $error = "Incorrect password.";
+                $error = "Incorrect password. Tap \"Forgot?\" to reset it.";
             }
         } else {
-            $error = "Account not found or is currently inactive.";
+            $error = "No active account found with those details.";
         }
     }
 }
@@ -147,12 +146,10 @@ $page_title = "LOGIN ® HUSTLE FRIENDS";
                     <p class="auth-sub">Sign in to book appointments and manage your account.</p>
                 </header>
 
-                <?php if ($error): ?>
-                <div role="alert" class="auth-alert">
-                    <i class='bx bx-error-circle'></i>
-                    <span><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></span>
-                </div>
-                <?php endif; ?>
+                <?php
+                $alert = !empty($error) ? ['type' => 'error', 'title' => "Couldn't sign you in", 'message' => $error] : auth_flash_take();
+                include __DIR__ . '/partials/alert.php';
+                ?>
 
                 <?php $google_label = 'Continue with Google'; include __DIR__ . '/partials/google_button.php'; ?>
 

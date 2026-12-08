@@ -1,4 +1,4 @@
-<section id="shop" class="scroll-mt-24 border-t border-black/10 bg-white py-20 dark:border-white/10 dark:bg-[#0A0A0A] sm:py-28">
+<section id="shop" class="scroll-mt-24 border-t border-black/10 bg-[#FFFCF5] py-20 dark:border-white/10 dark:bg-[#0A0A0A] sm:py-28">
     <div class="mx-auto max-w-[1400px] px-6 sm:px-10 md:px-16">
 
         <!-- Section header -->
@@ -32,7 +32,7 @@
                     <p class="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent">Apparel &amp; Tees</p>
                     <h3 class="font-display text-4xl uppercase leading-[0.95] sm:text-5xl">Heavyweight Oversized Collection</h3>
                     <p class="mt-4 max-w-md text-[15px] leading-relaxed text-white/80 sm:text-base">Premium streetwear made for everyday wear. See the latest drops and find your fit at our physical store.</p>
-                    <a href="#contact" class="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.15em] text-black transition-colors hover:bg-accent">
+                    <a href="#contact" class="mt-7 inline-flex items-center gap-2 rounded-full bg-[#FFFCF5] px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.15em] text-black transition-colors hover:bg-accent">
                         Visit our store <span aria-hidden="true">⌖</span>
                     </a>
                 </div>
@@ -47,7 +47,7 @@
                     <p class="mb-3 text-[11px] font-bold uppercase tracking-[0.25em] text-accent">Grooming &amp; Barber</p>
                     <h3 class="font-display text-4xl uppercase leading-[0.95] sm:text-5xl">Barber-Grade Styling &amp; Fresh Cuts</h3>
                     <p class="mt-4 max-w-md text-[15px] leading-relaxed text-white/80 sm:text-base">Get a fresh cut and explore grooming essentials in person. All purchases and payments are handled at the shop.</p>
-                    <a href="#barber" class="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.15em] text-black transition-colors hover:bg-accent">
+                    <a href="#barber" class="mt-7 inline-flex items-center gap-2 rounded-full bg-[#FFFCF5] px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.15em] text-black transition-colors hover:bg-accent">
                         Explore barber services <span aria-hidden="true">↗</span>
                     </a>
                 </div>

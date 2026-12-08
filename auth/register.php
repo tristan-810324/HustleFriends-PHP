@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/partials/flash.php';
 // Siguraduhin na tama ang path ng db.php mo
 include(__DIR__ . '/../config/db.php');
 
@@ -23,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Validation
     if ($password !== $confirm) {
-        $error_message = "Passwords do not match.";
+        $error_message = "Passwords don't match.";
     } else {
         // Check if exists
         $check = $conn->prepare("SELECT id FROM users WHERE email = ? OR username = ?");
@@ -32,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $check->store_result();
 
         if ($check->num_rows > 0) {
-            $error_message = "Email or Username already registered.";
+            $error_message = "This email or username is already taken.";
         } else {
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
             $otp = rand(100000, 999999);
@@ -69,10 +70,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     header("Location: verify_otp.php");
                     exit();
                 } catch (Exception $e) {
-                    $error_message = "Mailer Error: {$mail->ErrorInfo}";
+                    error_log('Register mailer error: ' . $mail->ErrorInfo);
+                    $error_message = "We couldn't send the verification email. Please try again.";
                 }
             } else {
-                $error_message = "Database Error: " . $conn->error;
+                error_log('Register database error: ' . $conn->error);
+                $error_message = "Something went wrong. Please try again.";
             }
         }
     }
@@ -109,12 +112,10 @@ $page_title = "JOIN THE CULTURE ® HUSTLE FRIENDS";
                     <h2 class="auth-title">Join the <span class="outline">Culture</span></h2>
                 </header>
 
-                <?php if (!empty($error_message)): ?>
-                <div role="alert" class="auth-alert">
-                    <i class='bx bx-error-circle'></i>
-                    <span><?php echo htmlspecialchars($error_message, ENT_QUOTES, 'UTF-8'); ?></span>
-                </div>
-                <?php endif; ?>
+                <?php
+                $alert = !empty($error_message) ? ['type' => 'error', 'title' => "Couldn't create your account", 'message' => $error_message] : auth_flash_take();
+                include __DIR__ . '/partials/alert.php';
+                ?>
 
                 <?php $google_label = 'Sign up with Google'; include __DIR__ . '/partials/google_button.php'; ?>
 

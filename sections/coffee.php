@@ -1,4 +1,4 @@
-<section id="coffee" class="scroll-mt-24 overflow-hidden border-t border-black/10 bg-white py-20 dark:border-white/10 dark:bg-background-dark md:py-28">
+<section id="coffee" class="scroll-mt-24 overflow-hidden border-t border-black/10 bg-[#FFFCF5] py-20 dark:border-white/10 dark:bg-background-dark md:py-28">
     <div class="mx-auto max-w-[1400px] px-6 md:px-16">
         <div class="relative z-10 grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
 
