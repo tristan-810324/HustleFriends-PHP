@@ -97,6 +97,7 @@ $result = $conn->query($sql);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="../public/assets/css/app.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
 
     <script>
@@ -128,8 +129,6 @@ $result = $conn->query($sql);
         .text-stroke { -webkit-text-stroke: 1px rgba(0,0,0,0.5); color: transparent; }
         .dark .text-stroke { -webkit-text-stroke: 1px rgba(255,255,255,0.5); color: transparent; }
         
-        .nav-link { @apply flex items-center gap-4 px-8 py-3 text-black/50 dark:text-white/40 hover:text-accent dark:hover:text-accent transition-all duration-300 border-l-4 border-transparent hover:border-accent hover:bg-accent/5; }
-        .nav-link.active { @apply text-accent border-accent bg-accent/5 font-bold; }
 
         .inventory-card {
             @apply bg-white dark:bg-[#151515] rounded-[2.5rem] border-2 border-black/[0.05] dark:border-white/5 overflow-hidden shadow-2xl;
@@ -165,7 +164,6 @@ $result = $conn->query($sql);
         .dark * { scrollbar-color: rgba(255,255,255,0.1) transparent; }
 
         /* --- TABLE SCROLLBAR & STICKY HEADER --- */
-        .scrollable-table { @apply overflow-y-auto max-h-[600px]; }
         .sticky-head thead { @apply sticky top-0 z-10 bg-white dark:bg-[#151515] shadow-sm border-b border-black/5 dark:border-white/5; }
         
         /* FIX PARA HINDI SUMAGASA ANG SCROLLBAR SA ROUNDED CORNERS NG TABLE */
@@ -174,25 +172,9 @@ $result = $conn->query($sql);
             background: transparent;
         }
 
-        @media (max-width: 1024px) {
-            .hide-scroll-mobile::-webkit-scrollbar { display: none; }
-            .hide-scroll-mobile { -ms-overflow-style: none; scrollbar-width: none; }
-        }
 
-        .anim-delay-100 { animation-delay: 100ms; opacity: 0; }
 
-        @keyframes bellRing {
-            0%, 100% { transform: rotate(0); }
-            4%, 12%, 20% { transform: rotate(12deg); }
-            8%, 16%, 24% { transform: rotate(-12deg); }
-            28%, 36% { transform: rotate(4deg); }
-            32%, 40% { transform: rotate(-4deg); }
-            44% { transform: rotate(0); }
-        }
-        .animate-bell {
-            animation: bellRing 3.5s ease-in-out infinite;
-            transform-origin: top center;
-        }
+
     </style>
 </head>
 

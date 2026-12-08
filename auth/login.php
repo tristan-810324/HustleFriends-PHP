@@ -131,6 +131,8 @@ $page_title = "LOGIN ® HUSTLE FRIENDS";
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
+    <link href="../public/assets/css/app.css" rel="stylesheet" />
+    <link href="../public/assets/css/forms.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -158,20 +160,7 @@ $page_title = "LOGIN ® HUSTLE FRIENDS";
         .text-stroke { -webkit-text-stroke: 1px rgba(0,0,0,0.5); color: transparent; }
         .dark .text-stroke { -webkit-text-stroke: 1px rgba(255,255,255,0.5); color: transparent; }
         
-        input:-webkit-autofill,
-        input:-webkit-autofill:hover, 
-        input:-webkit-autofill:focus {
-            -webkit-text-fill-color: #000 !important;
-            -webkit-box-shadow: 0 0 0px 1000px #f4f4f4 inset !important;
-            transition: background-color 5000s ease-in-out 0s;
-        }
         
-        .dark input:-webkit-autofill,
-        .dark input:-webkit-autofill:hover, 
-        .dark input:-webkit-autofill:focus {
-            -webkit-text-fill-color: white !important;
-            -webkit-box-shadow: 0 0 0px 1000px #151515 inset !important;
-        }
 
         .input-focus { 
             @apply transition-all duration-300;

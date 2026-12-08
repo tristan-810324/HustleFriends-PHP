@@ -1,0 +1,24 @@
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 2rem;
+  color: rgba(0, 0, 0, 0.5);
+  border-left: 4px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .nav-link {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--hf-accent);
+  border-left-color: var(--hf-accent);
+  background-color: rgba(var(--hf-accent-rgb), 0.05);
+}
+
+.nav-link.active {
+  font-weight: 700;
+}

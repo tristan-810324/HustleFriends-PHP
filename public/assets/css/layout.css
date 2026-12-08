@@ -1,0 +1,10 @@
+@media (max-width: 1024px) {
+  .hide-scroll-mobile::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scroll-mobile {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

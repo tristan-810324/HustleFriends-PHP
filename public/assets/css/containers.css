@@ -1,0 +1,110 @@
+/* Apparel and image-card containers */
+.apparel-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.4s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.apparel-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(212,175,55,0.12);
+  border-color: #d4af37;
+}
+
+.apparel-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: linear-gradient(135deg, rgba(212,175,55,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.apparel-card:hover::before {
+  opacity: 0.18;
+}
+
+.category-title {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.category-subtitle {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #e5c158;
+  opacity: 0.9;
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.3), transparent);
+  opacity: 0.9;
+  transition: opacity 0.4s ease;
+}
+
+.apparel-card:hover .card-overlay {
+  opacity: 0.75;
+}
+
+.card-content {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  right: 2rem;
+  z-index: 10;
+}
+
+.parallax-bg,
+.apparel-card {
+  will-change: transform, opacity;
+}
+
+/* Responsive text sizing for category titles */
+@media (max-width: 640px) {
+  .category-title { font-size: 2.8rem; line-height: 1; }
+  .category-subtitle { font-size: 1rem; }
+  .card-content { bottom: 1.5rem; left: 1.5rem; right: 1.5rem; }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .category-title { font-size: 3.8rem; line-height: 0.95; }
+  .category-subtitle { font-size: 1.25rem; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .category-title { font-size: 3.5rem; line-height: 0.9; }
+  .category-subtitle { font-size: 1.125rem; }
+  .card-content { bottom: 1.75rem; left: 1.75rem; right: 1.75rem; }
+}
+
+@media (min-width: 1280px) {
+  .category-title { font-size: 3.2rem; line-height: 0.9; }
+  .category-subtitle { font-size: 1.125rem; }
+  .card-content { bottom: 1.5rem; left: 1.5rem; right: 1.5rem; }
+}
+
+/* Cafe and barber image cards */
+.group img {
+  transition: transform 0.6s ease;
+}
+
+.group:hover img {
+  transform: scale(1.04);
+}
+
+.group .absolute.inset-0:not(.card-overlay) {
+  transition: opacity 0.5s ease;
+}
+
+.group:hover .absolute.inset-0:not(.card-overlay) {
+  opacity: 0.6;
+}

@@ -1,0 +1,4 @@
+.scrollable-table {
+  overflow-y: auto;
+  max-height: 600px;
+}

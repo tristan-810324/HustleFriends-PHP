@@ -1,0 +1,28 @@
+.anim-delay-100 {
+  animation-delay: 100ms;
+  opacity: 0;
+}
+
+.anim-delay-200 {
+  animation-delay: 200ms;
+  opacity: 0;
+}
+
+.anim-delay-300 {
+  animation-delay: 300ms;
+  opacity: 0;
+}
+
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0); }
+  4%, 12%, 20% { transform: rotate(12deg); }
+  8%, 16%, 24% { transform: rotate(-12deg); }
+  28%, 36% { transform: rotate(4deg); }
+  32%, 40% { transform: rotate(-4deg); }
+  44% { transform: rotate(0); }
+}
+
+.animate-bell {
+  animation: bellRing 3.5s ease-in-out infinite;
+  transform-origin: top center;
+}
