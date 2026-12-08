@@ -110,7 +110,7 @@ $page_title = "RESET ACCESS ® HUSTLE FRIENDS";
                         <div class="field">
                             <span class="field-icon"><i class='bx bx-envelope'></i></span>
                             <input id="reset-email" type="email" name="email" required autocomplete="email"
-                                   class="field-input" placeholder="name@example.com">
+                                   class="field-input" placeholder="Enter your email">
                         </div>
                     </div>
 

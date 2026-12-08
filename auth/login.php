@@ -109,7 +109,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $error = "Incorrect password. Tap \"Forgot?\" to reset it.";
             }
         } else {
-            $error = "No active account found with those details.";
+            $error = "We couldn't find an account with those details. New here? Create an account first.";
         }
     }
 }
@@ -144,6 +144,7 @@ $page_title = "LOGIN ® HUSTLE FRIENDS";
                     <p class="auth-eyebrow">Member Access</p>
                     <h2 class="auth-title">Welcome <span class="outline">Back</span></h2>
                     <p class="auth-sub">Sign in to book appointments and manage your account.</p>
+                    <a href="forgot_Password.php" class="auth-setpw"><i class='bx bx-key'></i> Signed up with Google? <strong>Set a password</strong></a>
                 </header>
 
                 <?php
@@ -161,11 +162,11 @@ $page_title = "LOGIN ® HUSTLE FRIENDS";
 
                 <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"], ENT_QUOTES, 'UTF-8'); ?>" method="POST" class="auth-stack">
                     <div>
-                        <label for="identifier" class="field-label">Email or Contact information</label>
+                        <label for="identifier" class="field-label">Email or username</label>
                         <div class="field">
                             <span class="field-icon"><i class='bx bx-user'></i></span>
                             <input id="identifier" type="text" name="identifier" required autocomplete="username"
-                                   class="field-input" placeholder="Enter your email or Contact number">
+                                   class="field-input" placeholder="Enter your email or username">
                         </div>
                     </div>
 

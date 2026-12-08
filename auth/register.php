@@ -117,7 +117,7 @@ $page_title = "JOIN THE CULTURE ® HUSTLE FRIENDS";
                 include __DIR__ . '/partials/alert.php';
                 ?>
 
-                <?php $google_label = 'Sign up with Google'; include __DIR__ . '/partials/google_button.php'; ?>
+                <?php $google_label = 'Sign up with Google'; $google_href = 'google_login.php?mode=register'; include __DIR__ . '/partials/google_button.php'; ?>
 
                 <div class="auth-divider">
                     <span class="divider-line"></span>
@@ -136,11 +136,11 @@ $page_title = "JOIN THE CULTURE ® HUSTLE FRIENDS";
                     </div>
 
                     <div>
-                        <label for="reg-email" class="field-label">Email or Contact Information</label>
+                        <label for="reg-email" class="field-label">Email address</label>
                         <div class="field">
                             <span class="field-icon"><i class='bx bx-envelope'></i></span>
                             <input id="reg-email" type="email" name="email" required autocomplete="email"
-                                   class="field-input" placeholder="enter your email or contact number">
+                                   class="field-input" placeholder="Enter your email">
                         </div>
                     </div>
 
@@ -150,7 +150,7 @@ $page_title = "JOIN THE CULTURE ® HUSTLE FRIENDS";
                             <div class="field">
                                 <span class="field-icon"><i class='bx bx-lock-alt'></i></span>
                                 <input id="reg-password" type="password" name="password" required autocomplete="new-password"
-                                       class="field-input" placeholder="Min. 6">
+                                       class="field-input" placeholder="6+ characters">
                                 <button type="button" class="field-toggle" data-toggle-password="reg-password" aria-label="Show or hide password">
                                     <i class='bx bx-hide'></i>
                                 </button>
@@ -158,11 +158,11 @@ $page_title = "JOIN THE CULTURE ® HUSTLE FRIENDS";
                         </div>
 
                         <div>
-                            <label for="reg-confirm" class="field-label">Confirm</label>
+                            <label for="reg-confirm" class="field-label">Confirm password</label>
                             <div class="field">
                                 <span class="field-icon"><i class='bx bx-check-shield'></i></span>
                                 <input id="reg-confirm" type="password" name="confirm_password" required autocomplete="new-password"
-                                       class="field-input" placeholder="Re-enter">
+                                       class="field-input" placeholder="Type again">
                                 <button type="button" class="field-toggle" data-toggle-password="reg-confirm" aria-label="Show or hide password">
                                     <i class='bx bx-hide'></i>
                                 </button>

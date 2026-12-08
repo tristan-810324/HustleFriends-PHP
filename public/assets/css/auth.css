@@ -495,3 +495,24 @@ button { font: inherit; cursor: pointer; }
     .auth-eyebrow { display: none; }
     .auth-foot { margin-top: 14px; }
 }
+
+
+/* Small pill link: "Signed up with Google? Set a password" */
+.auth-setpw {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(198, 166, 100, 0.35);
+    background: rgba(198, 166, 100, 0.08);
+    font-size: 12px;
+    color: var(--auth-ink-soft);
+    transition: border-color .2s ease, background-color .2s ease;
+}
+.auth-setpw i { font-size: 1rem; color: var(--auth-gold); }
+.auth-setpw strong { color: var(--auth-gold); font-weight: 700; }
+.auth-setpw:hover { border-color: var(--auth-gold); background: rgba(198, 166, 100, 0.14); }
