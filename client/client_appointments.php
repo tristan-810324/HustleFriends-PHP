@@ -164,7 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['service'])) {
                 // ====================================================================
 
                 // 2. I-SAVE ANG APPOINTMENT SA DATABASE
-                $booking_id = "#HF-" . rand(1000, 9999);
+                $booking_id = "#HF-" . strtoupper(bin2hex(random_bytes(16)));
                 $service = $_POST['service'];
                 $notes = isset($_POST['notes']) ? $_POST['notes'] : '';
                 

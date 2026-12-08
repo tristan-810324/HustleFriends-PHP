@@ -14,11 +14,12 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
 // --- DATABASE LOGIC (FETCH HISTORY) ---
 // Sinama natin ang 'phone' sa query (siguraduhin na may 'phone' column sa users table)
-$appointments_sql = "SELECT a.*, u.name as client_name, u.phone as client_phone, s.name as staff_name 
+$appointments_sql = "SELECT a.*, COALESCE(NULLIF(u.name, ''), u.username) AS client_name,
+                    u.phone AS client_phone, a.service AS service_type, a.barber AS staff_name,
+                    a.date AS appointment_date, a.time AS appointment_time
                     FROM appointments a 
                     LEFT JOIN users u ON a.user_id = u.id 
-                    LEFT JOIN staff s ON a.staff_id = s.id 
-                    ORDER BY a.appointment_date DESC, a.appointment_time DESC";
+                    ORDER BY a.date DESC, a.time DESC";
 $appointments_res = $conn->query($appointments_sql);
 
 $appointment_list = [];
@@ -28,14 +29,7 @@ if ($appointments_res && $appointments_res->num_rows > 0) {
     }
 }
 
-// --- DUMMY DATA FOR PREVIEW ---
-$dummy_data = [
-    ['client_name' => 'John Wick', 'client_phone' => '0912-345-6789', 'service_type' => 'Executive Cut', 'payment_method' => 'reservation', 'total_cost' => 500, 'staff_name' => 'Barber Macky', 'appointment_date' => '2026-04-26', 'appointment_time' => '10:00:00', 'status' => 'approved'],
-    ['client_name' => 'Arthur Morgan', 'client_phone' => '0999-888-7766', 'service_type' => 'Classic Shave', 'payment_method' => 'walk-in', 'total_cost' => 300, 'staff_name' => 'Barber Ryan', 'appointment_date' => '2026-04-26', 'appointment_time' => '11:30:00', 'status' => 'pending'],
-    ['client_name' => 'Tony Stark', 'client_phone' => '0917-000-1122', 'service_type' => 'Full Grooming', 'payment_method' => 'reservation', 'total_cost' => 1200, 'staff_name' => 'Barber Macky', 'appointment_date' => '2026-04-25', 'appointment_time' => '14:00:00', 'status' => 'cancelled']
-];
-
-$display_list = array_merge($dummy_data, $appointment_list);
+$display_list = $appointment_list;
 ?>
 <!DOCTYPE html>
 <html lang="en" class="h-full">
@@ -230,16 +224,15 @@ $display_list = array_merge($dummy_data, $appointment_list);
                             <?php else: ?>
                                 <?php foreach($display_list as $app): 
                                     $status = strtolower($app['status']);
-                                    $p_method = strtolower($app['payment_method'] ?? 'walk-in');
-                                    $cost = number_format($app['total_cost'] ?? 0, 2);
+                                    $payment_status = trim($app['payment_status'] ?? '');
                                     
                                     $status_class = "border-black/10 dark:border-white/10 text-black/40";
                                     if($status == 'completed' || $status == 'approved') $status_class = "border-green-500/20 bg-green-500/5 text-green-500";
                                     if($status == 'cancelled') $status_class = "border-red-500/20 bg-red-500/5 text-red-500";
                                     if($status == 'pending') $status_class = "border-accent/20 bg-accent/5 text-accent";
                                     
-                                    $p_bg = ($p_method == 'reservation') ? 'bg-blue-500/10 text-blue-500' : 'bg-orange-500/10 text-orange-500';
-                                    $p_icon = ($p_method == 'reservation') ? 'bx-shield-quarter' : 'bx-walk';
+                                    $p_bg = ($payment_status !== '') ? 'bg-blue-500/10 text-blue-500' : 'bg-orange-500/10 text-orange-500';
+                                    $p_icon = ($payment_status !== '') ? 'bx-shield-quarter' : 'bx-time';
                                 ?>
                                 <tr class="appointment-row bg-black/[0.02] dark:bg-white/[0.02] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-all duration-300" data-status="<?php echo $status; ?>">
                                     <td class="px-6 py-6 rounded-l-[2rem] border-y border-l border-black/5 dark:border-white/5">
@@ -248,9 +241,9 @@ $display_list = array_merge($dummy_data, $appointment_list);
                                                 <i class='bx bxs-user-detail text-xl'></i>
                                             </div>
                                             <div class="flex flex-col gap-0.5">
-                                                <p class="text-[13px] font-display text-black dark:text-white tracking-wide"><?php echo $app['client_name']; ?></p>
-                                                <p class="text-[9px] text-accent font-black opacity-90"><i class='bx bx-phone text-[8px]'></i> <?php echo $app['client_phone'] ?? 'N/A'; ?></p>
-                                                <p class="text-[8px] opacity-40 uppercase tracking-tighter italic"><?php echo $app['service_type'] ?? 'Premium Grooming'; ?></p>
+                                                <p class="text-[13px] font-display text-black dark:text-white tracking-wide"><?php echo htmlspecialchars($app['client_name']); ?></p>
+                                                <p class="text-[9px] text-accent font-black opacity-90"><i class='bx bx-phone text-[8px]'></i> <?php echo htmlspecialchars($app['client_phone'] ?? 'N/A'); ?></p>
+                                                <p class="text-[8px] opacity-40 uppercase tracking-tighter italic"><?php echo htmlspecialchars($app['service_type']); ?></p>
                                             </div>
                                         </div>
                                     </td>
@@ -259,16 +252,13 @@ $display_list = array_merge($dummy_data, $appointment_list);
                                         <div class="flex items-center gap-3">
                                             <div class="px-3 py-1.5 rounded-lg <?php echo $p_bg; ?> flex items-center gap-2 border border-current/10">
                                                 <i class='bx <?php echo $p_icon; ?> text-xs'></i>
-                                                <span class="text-[8px] font-black tracking-widest uppercase"><?php echo $p_method; ?></span>
-                                            </div>
-                                            <div>
-                                                <p class="text-[12px] font-display text-black dark:text-white">₱<?php echo $cost; ?></p>
+                                                <span class="text-[8px] font-black tracking-widest uppercase"><?php echo htmlspecialchars($payment_status !== '' ? $payment_status : 'Unspecified'); ?></span>
                                             </div>
                                         </div>
                                     </td>
 
                                     <td class="px-6 py-6 border-y border-black/5 dark:border-white/5">
-                                        <p class="text-[9px] opacity-60 italic">Handle: <?php echo $app['staff_name'] ?? 'System'; ?></p>
+                                        <p class="text-[9px] opacity-60 italic">Handle: <?php echo htmlspecialchars($app['staff_name']); ?></p>
                                         <p class="text-[8px] mt-0.5 opacity-30 tracking-widest"><?php echo date('M d, Y | h:i A', strtotime($app['appointment_date'] . ' ' . $app['appointment_time'])); ?></p>
                                     </td>
 

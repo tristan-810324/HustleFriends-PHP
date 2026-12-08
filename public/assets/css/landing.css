@@ -5,9 +5,17 @@
 
 body {
   background: #0f0f0f;
-  color: #e5e5e5;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
   overflow-x: hidden;
+}
+
+/* Outlined display type used in section headings (light: dark outline, dark: light outline) */
+.text-stroke-dark {
+  -webkit-text-stroke: 1.5px rgba(10, 10, 10, 0.85);
+  color: transparent;
+}
+
+.dark .text-stroke-dark {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.9);
 }
 
 .grain {
@@ -163,21 +171,3 @@ body {
   }
 }
 
-/* Text sizing */
-@media (max-width: 640px) {
-  h1 { font-size: 3.5rem; line-height: 0.92; letter-spacing: -0.045em; }
-  p.leading-relaxed { font-size: 1.05rem; line-height: 1.55; }
-}
-
-@media (min-width: 641px) and (max-width: 1023px) {
-  h1 { font-size: 5.5rem; line-height: 0.9; }
-  p.leading-relaxed { font-size: 1.35rem; line-height: 1.6; }
-}
-
-@media (min-width: 1024px) {
-  h1 { font-size: 8rem; line-height: 0.88; }
-  p.leading-relaxed { font-size: 1.55rem; line-height: 1.65; }
-}
-
-@media (min-width: 1280px) { h1 { font-size: 9.5rem; } }
-@media (min-width: 1536px) { h1 { font-size: 11rem; } }

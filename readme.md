@@ -29,7 +29,7 @@ The staff POS may use an item tray/cart internally to build a walk-in sale; it i
 2. Place the project inside your web server's document root (for XAMPP, `htdocs`).
 3. Copy `.env.example` to `.env` if you do not already have a local `.env` file. Configure `DB_HOST`, `DB_USER`, `DB_PASS`, and `DB_NAME`. The example defaults to the database name `hustle1`.
 4. Configure the SMTP values in `.env` to enable email-based OTP and password recovery.
-5. Create the configured database and import a populated Hustle Friends database schema before opening the application. **The `database.sql` file in this repository is currently empty**, so the schema must be supplied separately.
+5. Create the configured database and import `database.sql` into an empty database before opening the app. The schema includes foreign keys and unique booking IDs. This file contains no accounts or application records; restore records from your own backup if needed. You must provision an owner account and add the plans, barbers, and products your shop uses. Re-importing this file does not alter tables that already exist.
 6. Open the project in your browser. For example, if the folder is `htdocs/PhpProjects/Hustle`, use `http://localhost/PhpProjects/Hustle/`.
 
 Keep `.env` private and do not commit real database or SMTP credentials.

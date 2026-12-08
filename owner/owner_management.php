@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $new_username = trim($_POST['username']);
     $role = $_POST['role'];
     $email = trim($_POST['email'] ?? ''); // Gagamitin itong field as Contact Number kapag Barber
+    $email = $email === '' ? null : $email;
     
     // DEFAULT PASSWORD LOGIC
     if ($role === 'barber') {
@@ -68,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $new_username = trim($_POST['username']);
     $role = $_POST['role'];
     $email = trim($_POST['email'] ?? '');
+    $email = $email === '' ? null : $email;
 
     if (!empty($_POST['password']) && $role !== 'barber') {
         $password = password_hash($_POST['password'], PASSWORD_DEFAULT);

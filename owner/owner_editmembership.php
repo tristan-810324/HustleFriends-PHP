@@ -90,7 +90,19 @@ if (isset($_GET['delete'])) {
 
     $stmt = $conn->prepare("DELETE FROM membership_plans WHERE id = ?");
     $stmt->bind_param("s", $plan_id);
-    if ($stmt->execute()) {
+    try {
+        $plan_deleted = $stmt->execute();
+    } catch (mysqli_sql_exception $exception) {
+        if ($exception->getCode() !== 1451) {
+            throw $exception;
+        }
+
+        $_SESSION['error'] = "This plan cannot be deleted while membership records still use it.";
+        header("Location: owner_editmembership.php");
+        exit;
+    }
+
+    if ($plan_deleted) {
         $_SESSION['success'] = "Plan deleted successfully!";
         
         $log_action = "Delete Membership Plan";
