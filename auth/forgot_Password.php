@@ -42,10 +42,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $mail->addAddress($email, $user['username']);
 
                 $mail->isHTML(true);
-                $mail->Subject = 'Reset Your Hustle Friends Password';
+                $mail->Subject = 'Your password reset code';
                 $mail->Body = "
                     <div style='font-family: Arial, sans-serif; padding: 20px; border: 1px solid #C6A664;'>
-                        <h2 style='color: #C6A664;'>RECOVER IDENTITY ®</h2>
+                        <h2 style='color: #111111; font-size: 20px;'>Password reset</h2>
                         <p>You requested a password reset. Use the code below to proceed:</p>
                         <h1 style='background: #f4f4f4; padding: 15px; text-align: center; letter-spacing: 5px; color: #000;'>$otp</h1>
                         <p>This code is valid for 10 minutes only. If you didn't request this, please secure your account.</p>

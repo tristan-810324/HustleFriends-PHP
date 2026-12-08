@@ -516,3 +516,6 @@ button { font: inherit; cursor: pointer; }
 .auth-setpw i { font-size: 1rem; color: var(--auth-gold); }
 .auth-setpw strong { color: var(--auth-gold); font-weight: 700; }
 .auth-setpw:hover { border-color: var(--auth-gold); background: rgba(198, 166, 100, 0.14); }
+
+/* Smaller placeholder text in the side-by-side password fields (typed text stays 16px) */
+.auth-pair .field-input::placeholder { font-size: 13px; }

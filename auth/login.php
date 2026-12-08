@@ -58,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 $mail->setFrom($_ENV['SMTP_FROM_EMAIL'], 'Hustle Friends Co.');
                                 $mail->addAddress($user['email'], $user['username']);
                                 $mail->isHTML(true);
-                                $mail->Subject = 'Verify your Account';
+                                $mail->Subject = 'Your Hustle Friends verification code';
                                 $mail->Body = "
                                     <div style='font-family: Arial, sans-serif; color: #111111;'>
                                         <h2>Hustle Friends Verification</h2>

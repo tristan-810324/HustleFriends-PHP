@@ -40,10 +40,10 @@ if (isset($_GET['type'])) {
                 $mail->isHTML(true);
                 
                 if ($type === 'register') {
-                    $mail->Subject = 'Verify Your Hustle Friends Account (Resend)';
+                    $mail->Subject = 'Your new Hustle Friends verification code';
                     $mail->Body = "
                     <div style='font-family: Arial, sans-serif; padding: 20px; border: 1px solid #C6A664;'>
-                        <h2 style='color: #C6A664;'>JOIN THE CULTURE ®</h2>
+                        <h2 style='color: #111111; font-size: 20px;'>Welcome to Hustle Friends</h2>
                         <p>Here is your new verification code:</p>
                         <h1 style='background: #f4f4f4; padding: 15px; text-align: center; letter-spacing: 5px; color: #000;'>$otp</h1>
                         <p>This code is valid for 10 minutes only.</p>
@@ -52,10 +52,10 @@ if (isset($_GET['type'])) {
                     auth_flash('success', 'New code sent!', 'Check your email for the new code.');
                     header("Location: verify_otp.php");
                 } else {
-                    $mail->Subject = 'Reset Your Hustle Friends Password (Resend)';
+                    $mail->Subject = 'Your new password reset code';
                     $mail->Body = "
                     <div style='font-family: Arial, sans-serif; padding: 20px; border: 1px solid #C6A664;'>
-                        <h2 style='color: #C6A664;'>RECOVER IDENTITY ®</h2>
+                        <h2 style='color: #111111; font-size: 20px;'>Password reset</h2>
                         <p>Here is your new password reset code:</p>
                         <h1 style='background: #f4f4f4; padding: 15px; text-align: center; letter-spacing: 5px; color: #000;'>$otp</h1>
                         <p>This code is valid for 10 minutes only.</p>

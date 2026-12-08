@@ -53,10 +53,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     $mail->addAddress($email, $username);
 
                     $mail->isHTML(true);
-                    $mail->Subject = 'Verify Your Hustle Friends Account';
+                    $mail->Subject = 'Your Hustle Friends verification code';
                     $mail->Body = "
                         <div style='font-family: Arial, sans-serif; padding: 20px; border: 1px solid #C6A664;'>
-                            <h2 style='color: #C6A664;'>JOIN THE CULTURE ®</h2>
+                            <h2 style='color: #111111; font-size: 20px;'>Welcome to Hustle Friends</h2>
                             <p>Verify your account using the code below:</p>
                             <h1 style='background: #f4f4f4; padding: 15px; text-align: center; letter-spacing: 5px; color: #000;'>$otp</h1>
                             <p>This code is valid for 10 minutes only.</p>

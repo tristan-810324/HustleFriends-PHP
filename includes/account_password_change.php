@@ -136,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $mailer->setFrom($_ENV['SMTP_FROM_EMAIL'], 'Hustle Friends Co.');
                     $mailer->addAddress($account['email'], $account['username']);
                     $mailer->isHTML(true);
-                    $mailer->Subject = 'Verify your password change';
+                    $mailer->Subject = 'Your password change code';
                     $safe_otp = htmlspecialchars($otp, ENT_QUOTES, 'UTF-8');
                     $mailer->Body = "
                         <div style='font-family: Arial, sans-serif; color: #111111;'>
