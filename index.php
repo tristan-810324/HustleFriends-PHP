@@ -52,10 +52,24 @@ $page_title = "HUSTLE FRIENDS ® – Wear. Cut. Brew.";
         }
     });
 
-    function toggleDarkMode() {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+    function setTheme(mode) {
+        document.documentElement.classList.toggle('dark', mode === 'dark');
+        localStorage.setItem('color-theme', mode);
+        syncThemeButtons();
+        updateNavigationOnScroll();
     }
+
+    function toggleDarkMode() {
+        setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    }
+
+    function syncThemeButtons() {
+        const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === current));
+        });
+    }
+    syncThemeButtons();
 
     function updateActiveSection() {
         const activationPoint = window.innerHeight * 0.35;
@@ -83,9 +97,14 @@ $page_title = "HUSTLE FRIENDS ® – Wear. Cut. Brew.";
 
         navigationFramePending = true;
         window.requestAnimationFrame(() => {
-            const isScrolled = window.scrollY > 50;
-            nav.classList.toggle('nav-scrolled', isScrolled);
-            nav.classList.toggle('nav-at-top', !isScrolled);
+            const hero = document.getElementById('home');
+            const heroBottom = hero ? hero.offsetTop + hero.offsetHeight - nav.offsetHeight - 16 : 0;
+            const overHero = window.scrollY < heroBottom;
+            const isDarkTheme = document.documentElement.classList.contains('dark');
+
+            // Dark nav over the hero; after that, follow the chosen theme
+            nav.dataset.mode = overHero || isDarkTheme ? 'dark' : 'light';
+            nav.dataset.scrolled = String(window.scrollY > 50);
             updateActiveSection();
             navigationFramePending = false;
         });

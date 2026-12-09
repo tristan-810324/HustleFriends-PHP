@@ -18,10 +18,17 @@ The staff POS may use an item tray/cart internally to build a walk-in sale; it i
 
 ## Technology
 
-- PHP with MySQL/MariaDB through `mysqli`
-- JavaScript, Tailwind CSS (CDN), and Boxicons
-- PHPMailer for SMTP email delivery
-- `.env` configuration for database and SMTP settings
+**Backend**
+- PHP 8 with MySQL/MariaDB (`mysqli`)
+- PHPMailer (SMTP email), phpdotenv (`.env` config)
+- Google Sign-In (OAuth 2.0) and PayMongo Checkout
+
+**Frontend**
+- JavaScript, Tailwind CSS (CDN), custom CSS
+- Boxicons, Google Fonts, SweetAlert2, Chart.js
+
+**Hosting and tools**
+- XAMPP (local), InfinityFree (live), Git and GitHub
 
 ## Local setup
 

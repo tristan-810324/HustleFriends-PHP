@@ -52,7 +52,7 @@ $logs_res = $conn->query($logs_sql);
 
     <style type="text/tailwindcss">
         @layer base {
-            body { @apply font-body bg-[#F0F2F5] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
+            body { @apply font-body bg-[#F6F3EC] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
         }
         
         .text-stroke { -webkit-text-stroke: 1px rgba(0,0,0,0.5); color: transparent; }
@@ -60,7 +60,7 @@ $logs_res = $conn->query($logs_sql);
         
 
         .saas-card {
-            @apply bg-white dark:bg-[#151515] p-8 rounded-[2rem] 
+            @apply bg-[#FFFCF5] dark:bg-[#151515] p-8 rounded-[2rem] 
                    border-2 border-black/[0.05] dark:border-white/5 
                    shadow-[0_15px_35px_-10px_rgba(0,0,0,0.05)] dark:shadow-none 
                    hover:border-accent/40 transition-all duration-500;
@@ -83,53 +83,10 @@ $logs_res = $conn->query($logs_sql);
 
 <body class="flex flex-col lg:flex-row h-screen overflow-hidden">
 
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:relative lg:translate-x-0 transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-black/10 dark:border-white/5 bg-white dark:bg-[#0F0F0F]">
-        <div class="p-8 flex justify-between items-center">
-            <img src="../public/assets/img/HustleLogoBlack.png" alt="Logo" class="h-8 w-auto dark:invert opacity-90">
-            <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent"><i class='bx bx-x'></i></button>
-        </div>
-
-        <nav class="flex-1 overflow-y-auto pb-10 custom-scrollbar">
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2">Main</p>
-            <a href="owner_dashboard.php" class="nav-link"><i class='bx bxs-home-circle text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Home</span></a>
-            <a href="owner_stats.php" class="nav-link"><i class='bx bx-line-chart text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Overall Sales</span></a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
-            <a href="owner_additems.php" class="nav-link"><i class='bx bx-plus-circle text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span></a>
-            <a href="owner_viewstocks.php" class="nav-link"><i class='bx bx-package text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Inventory / Stock</span></a>
-            
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Histories</p>
-            <a href="owner_paymenthistory.php" class="nav-link"><i class='bx bx-receipt text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span></a>
-            <a href="owner_schedules.php" class="nav-link"><i class='bx bx-history text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Booking History</span></a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Management</p>
-            <a href="owner_management.php" class="nav-link"><i class='bx bx-group text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Staff Management</span></a>
-            <a href="owner_messages.php" class="nav-link"><i class='bx bx-message-square-dots text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Messages</span></a>
-            <a href="activity_log.php" class="nav-link active"><i class='bx bx-list-ul text-xl'></i><span class="text-[11px] uppercase tracking-[0.2em]">Activity Log</span></a>
-        </nav>
-
-        <div class="p-8 border-t border-black/10 dark:border-white/5">
-            <a href="../auth/logout.php" class="flex items-center gap-4 text-red-600 hover:text-red-500 transition-colors uppercase tracking-[0.2em] text-[10px] font-bold">
-                <i class='bx bx-power-off text-xl'></i> Log out
-            </a>
-        </div>
-    </aside>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <main class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
-        <header class="h-16 shrink-0 border-b border-black/10 dark:border-white/5 bg-white/90 dark:bg-[#0F0F0F]/80 backdrop-blur-md flex items-center justify-between px-6 md:px-10 z-40">
-            <div class="flex items-center gap-4">
-                <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent"><i class='bx bx-menu-alt-left'></i></button>
-                <h1 class="text-xl font-display text-black dark:text-white uppercase tracking-tight">Owner <span class="italic text-stroke">Command</span></h1>
-            </div>
-            <div class="flex items-center gap-4">
-                <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center hover:text-accent transition-all bg-white dark:bg-transparent">
-                    <i class='bx bx-moon dark:hidden'></i><i class='bx bx-sun hidden dark:block'></i>
-                </button>
-                <div class="h-9 px-4 rounded-lg bg-black dark:bg-accent flex items-center justify-center text-white dark:text-black font-bold text-[9px] uppercase tracking-widest">
-                    <?php echo $username; ?>
-                </div>
-            </div>
-        </header>
+        <?php $topbar_title = 'Command'; $topbar_eyebrow = 'Owner portal'; include __DIR__ . '/partials/topbar.php'; ?>
 
         <div class="flex-1 overflow-y-auto p-6 md:p-10 lg:p-12 custom-scrollbar">
             <section class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -163,9 +120,9 @@ $logs_res = $conn->query($logs_sql);
                     <table class="w-full text-left border-separate border-spacing-y-4" id="logTable">
                         <thead>
                             <tr class="text-xs md:text-sm uppercase tracking-wider text-black/50 dark:text-white/40 font-bold">
-                                <th class="px-6 py-2 sticky top-0 bg-white dark:bg-[#151515] z-10 border-b border-black/5 dark:border-white/5">User / Role</th>
-                                <th class="px-6 py-2 sticky top-0 bg-white dark:bg-[#151515] z-10 border-b border-black/5 dark:border-white/5">Action Executed</th>
-                                <th class="px-6 py-2 sticky top-0 bg-white dark:bg-[#151515] z-10 border-b border-black/5 dark:border-white/5">Timestamp</th>
+                                <th class="px-6 py-2 sticky top-0 bg-[#FFFCF5] dark:bg-[#151515] z-10 border-b border-black/5 dark:border-white/5">User / Role</th>
+                                <th class="px-6 py-2 sticky top-0 bg-[#FFFCF5] dark:bg-[#151515] z-10 border-b border-black/5 dark:border-white/5">Action Executed</th>
+                                <th class="px-6 py-2 sticky top-0 bg-[#FFFCF5] dark:bg-[#151515] z-10 border-b border-black/5 dark:border-white/5">Timestamp</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -240,5 +197,6 @@ $logs_res = $conn->query($logs_sql);
             });
         }
     </script>
+    <?php include __DIR__ . '/partials/portal_scripts.php'; ?>
 </body>
 </html>

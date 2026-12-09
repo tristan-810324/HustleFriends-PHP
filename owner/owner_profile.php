@@ -254,7 +254,7 @@ if ($notif_query) {
 
     <style type="text/tailwindcss">
         @layer base {
-            body { @apply font-body bg-[#F0F2F5] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
+            body { @apply font-body bg-[#F6F3EC] dark:bg-darker text-black dark:text-white antialiased min-h-screen transition-colors duration-500 overflow-x-hidden; }
         }
         
         .text-stroke { -webkit-text-stroke: 1px rgba(0,0,0,0.5); color: transparent; }
@@ -262,7 +262,7 @@ if ($notif_query) {
         
 
         .saas-card {
-            @apply bg-white dark:bg-[#151515] p-6 sm:p-10 rounded-[2rem] 
+            @apply bg-[#FFFCF5] dark:bg-[#151515] p-6 sm:p-10 rounded-[2rem] 
                    border border-black/[0.05] dark:border-white/5 
                    shadow-[0_15px_35px_-5px_rgba(0,0,0,0.05)] dark:shadow-none 
                    transition-all duration-500;
@@ -280,139 +280,10 @@ if ($notif_query) {
 
 <body class="flex flex-col lg:flex-row h-screen">
 
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:relative lg:translate-x-0 transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-black/10 dark:border-white/5 bg-white dark:bg-[#0F0F0F]">
-        <div class="p-8 flex justify-between items-center">
-            <img src="../public/assets/img/HustleLogoBlack.png" alt="Logo" class="h-8 w-auto dark:invert opacity-90">
-            <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent"><i class='bx bx-x'></i></button>
-        </div>
-
-        <nav class="flex-1 overflow-y-auto pb-10">
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2">Main</p>
-            <a href="owner_dashboard.php" class="nav-link">
-                <i class='bx bxs-home-circle text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Home</span>
-            </a>
-            <a href="owner_stats.php" class="nav-link">
-                <i class='bx bx-line-chart text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Overall Sales</span>
-            </a>
-            <a href="owner_notif.php" class="nav-link">
-                <i class='bx bx-bell text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Notifications</span>
-            </a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Store Inventory</p>
-            <a href="owner_additems.php" class="nav-link">
-                <i class='bx bx-plus-circle text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Add Items</span>
-            </a>
-            <a href="owner_viewstocks.php" class="nav-link">
-                <i class='bx bx-package text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Inventory / Stock</span>
-            </a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Histories</p>
-            <a href="owner_paymenthistory.php" class="nav-link">
-                <i class='bx bx-receipt text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Payment History</span>
-            </a>
-            <a href="owner_schedules.php" class="nav-link">
-                <i class='bx bx-history text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Booking History</span>
-            </a>
-
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-2 mt-6">Management</p>
-            <a href="owner_management.php" class="nav-link">
-                <i class='bx bx-group text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Staff Management</span>
-            </a>
-            <a href="owner_messages.php" class="nav-link">
-                <i class='bx bx-message-square-dots text-xl'></i>
-                <span class="text-[11px] uppercase tracking-[0.2em]">Messages</span>
-            </a>
-    
-            <p class="px-8 text-[9px] uppercase tracking-[0.4em] font-bold text-black/20 dark:text-white/10 mb-3 mt-8">Profile Settings</p>
-            <a href="owner_profile.php" class="nav-link active">
-                 <i class='bx bx-cog text-xl'></i>
-                 <span class="text-[11px] uppercase tracking-[0.2em]">Settings</span>
-            </a>
-        </nav>
-
-        <div class="p-8 border-t border-black/10 dark:border-white/5">
-            <a href="../auth/logout.php" class="flex items-center gap-4 text-red-600 hover:text-red-500 transition-colors uppercase tracking-[0.2em] text-[10px] font-bold">
-                <i class='bx bx-power-off text-xl'></i> Log out
-            </a>
-        </div>
-    </aside>
+    <?php include __DIR__ . '/partials/sidebar.php'; ?>
 
     <main class="flex-1 flex flex-col min-w-0 h-full relative">
-        <header class="h-16 shrink-0 border-b border-black/10 dark:border-white/5 bg-white/90 dark:bg-[#0F0F0F]/80 backdrop-blur-md flex items-center justify-between px-6 md:px-10 z-40 sticky top-0">
-            <div class="flex items-center gap-4">
-                <button onclick="toggleSidebar()" class="lg:hidden text-2xl text-accent"><i class='bx bx-menu-alt-left'></i></button>
-                <h1 class="text-xl font-display text-black dark:text-white uppercase tracking-tight">Owner <span class="italic text-stroke">Terminal</span></h1>
-            </div>
-
-            <div class="flex items-center gap-4 md:gap-5">
-                <div id="notifBtnContainer" class="relative">
-                    <button onclick="toggleNotif()" class="w-9 h-9 md:w-10 md:h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-black/60 hover:text-accent dark:text-white/60 dark:hover:text-accent transition-all bg-white dark:bg-[#121212] shadow-sm hover:shadow-md relative group">
-                        <i id="bellIcon" class='bx bx-bell text-base md:text-lg <?php echo ($unread_count > 0) ? "animate-bell" : ""; ?>'></i>
-                        <span id="globalNotifBadge" class="<?php echo ($unread_count > 0) ? '' : 'hidden'; ?> absolute top-0.5 right-0.5 w-2.5 h-2.5 bg-red-500 rounded-full border-[1.5px] border-white dark:border-[#121212]"></span>
-                    </button>
-
-                    <div id="notifDropdown" class="hidden absolute right-0 mt-3 w-84 sm:w-96 bg-white/95 dark:bg-[#141414]/95 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden z-50 transition-all transform scale-95 opacity-0 duration-200">
-                        <div class="p-5 border-b border-black/5 dark:border-white/5 flex justify-between items-center bg-black/[0.01] dark:bg-white/[0.01]">
-                            <h4 class="font-display tracking-wide text-black dark:text-white uppercase text-base md:text-lg">Updates</h4>
-                            <span id="dropdownCountBadge" class="text-[9px] font-bold uppercase tracking-widest text-accent bg-accent/10 px-2.5 py-1 rounded-full border border-accent/20 transition-all duration-300"><?php echo $unread_count; ?> New</span>
-                        </div>
-                        
-                        <div id="notifContainer" class="max-h-[340px] overflow-y-auto custom-scrollbar divide-y divide-black/5 dark:divide-white/5 transition-all duration-300">
-                            <?php if(empty($notif_bell)): ?>
-                            <div id="emptyNotifState" class="p-8 text-center text-black/40 dark:text-white/40">
-                                <i class='bx bx-bell-off text-4xl mb-3 text-black/20 dark:text-white/20 animate-pulse'></i>
-                                <p class="text-xs uppercase tracking-wider font-medium">No alerts yet</p>
-                            </div>
-                            <?php else: ?>
-                                <?php foreach($notif_bell as $notif): ?>
-                                <div data-id="<?php echo $notif['id']; ?>" class="flex items-start justify-between gap-4 p-5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-all relative group/item <?php echo !$notif['is_unread'] ? 'opacity-60' : ''; ?>">
-                                    <div class="flex gap-4 min-w-0 flex-1">
-                                        <div class="w-10 h-10 rounded-xl <?php echo $notif['icon_bg']; ?> flex items-center justify-center shrink-0 shadow-sm <?php echo $notif['icon_color']; ?>">
-                                            <i class='bx <?php echo $notif['icon']; ?> text-xl'></i>
-                                        </div>
-                                        <div class="min-w-0 pt-0.5 flex-1">
-                                            <div class="flex items-center gap-2 flex-wrap">
-                                                <p class="text-sm font-semibold text-black dark:text-white leading-tight truncate max-w-[180px] sm:max-w-[220px]"><?php echo htmlspecialchars($notif['title']); ?></p>
-                                                <?php if($notif['is_unread']): ?>
-                                                <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0 unread-dot animate-pulse"></span>
-                                                <?php endif; ?>
-                                            </div>
-                                            <p class="text-[11px] text-black/60 dark:text-white/50 line-clamp-2 leading-relaxed mt-1 break-words"><?php echo htmlspecialchars($notif['message']); ?></p>
-                                            <p class="text-[9px] text-accent font-bold uppercase tracking-[0.1em] mt-2 flex items-center gap-1">
-                                                <i class='bx bx-time-five text-[10px]'></i> <?php echo $notif['time_ago']; ?>
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-col gap-1 items-center shrink-0">
-                                        <?php if($notif['is_unread']): ?>
-                                        <button onclick="markItemAsRead(event, this, <?php echo $notif['id']; ?>)" class="w-8 h-8 rounded-xl border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] hover:bg-green-500/10 hover:text-green-500 dark:hover:bg-green-500/20 dark:hover:text-green-400 flex items-center justify-center text-black/30 dark:text-white/30 transition-all shadow-sm group/btn tooltip" title="Mark Read">
-                                            <i class='bx bx-check text-base group-hover/btn:scale-125 transition-transform'></i>
-                                        </button>
-                                        <?php endif; ?>
-                                        <button onclick="clearDropdownItem(event, this, <?php echo $notif['id']; ?>)" class="w-8 h-8 rounded-xl border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] hover:bg-red-500/10 hover:text-red-500 dark:hover:bg-red-500/20 dark:hover:text-red-400 flex items-center justify-center text-black/30 dark:text-white/30 transition-all shadow-sm tooltip" title="Clear">
-                                            <i class='bx bx-x text-base'></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <?php endforeach; ?>
-                            <?php endif; ?>
-                        </div>
-
-                        <div class="p-4 bg-black/[0.02] dark:bg-white/[0.02] text-center hover:bg-accent/5 border-t border-black/5 dark:border-white/5 transition-colors">
-                            <a href="owner_notif.php" class="text-[10px] uppercase tracking-[0.2em] font-bold text-black/40 dark:text-white/40 hover:text-accent dark:hover:text-accent transition-colors block w-full">View All Notifications</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
+        <?php $topbar_title = 'Terminal'; $topbar_eyebrow = 'Owner portal'; include __DIR__ . '/partials/topbar.php'; ?>
 
         <div class="flex-1 overflow-y-auto p-4 md:p-10 lg:p-12 relative">
             
@@ -438,7 +309,7 @@ if ($notif_query) {
                     <div class="saas-card p-0 overflow-hidden flex flex-col h-full relative">
                         
                         <div class="h-40 w-full bg-gradient-to-b from-[#C6A664] to-[#2a2a2a] relative">
-                            <div class="absolute top-5 right-5 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-[9px] text-white font-bold tracking-widest uppercase border border-white/30 shadow-sm flex items-center gap-1.5">
+                            <div class="absolute top-5 right-5 bg-[#FFFCF5]/20 backdrop-blur-md px-4 py-1.5 rounded-full text-[9px] text-white font-bold tracking-widest uppercase border border-white/30 shadow-sm flex items-center gap-1.5">
                                 <i class='bx bx-crown text-sm'></i> OWNER ACCESS
                             </div>
                         </div>
@@ -497,7 +368,7 @@ if ($notif_query) {
                                     <label class="text-[10px] font-bold uppercase tracking-widest text-black/50 dark:text-white/50 px-1 flex items-center gap-2">
                                         <i class='bx bx-user'></i> Username
                                     </label>
-                                    <input type="text" id="usernameInput" value="<?php echo htmlspecialchars($username); ?>" <?php echo $can_edit_username ? '' : 'readonly'; ?> class="w-full <?php echo $can_edit_username ? 'bg-black/[0.03] dark:bg-white/[0.02] border border-black/10 dark:border-white/10 text-black dark:text-white focus:outline-none focus:border-accent dark:focus:border-accent focus:bg-white dark:focus:bg-black/20 cursor-text' : 'bg-black/5 dark:bg-white/5 border border-transparent text-black/50 dark:text-white/50 cursor-not-allowed'; ?> rounded-xl px-4 py-3.5 text-xs sm:text-sm transition-all shadow-inner">
+                                    <input type="text" id="usernameInput" value="<?php echo htmlspecialchars($username); ?>" <?php echo $can_edit_username ? '' : 'readonly'; ?> class="w-full <?php echo $can_edit_username ? 'bg-black/[0.03] dark:bg-white/[0.02] border border-black/10 dark:border-white/10 text-black dark:text-white focus:outline-none focus:border-accent dark:focus:border-accent focus:bg-[#FFFCF5] dark:focus:bg-black/20 cursor-text' : 'bg-black/5 dark:bg-white/5 border border-transparent text-black/50 dark:text-white/50 cursor-not-allowed'; ?> rounded-xl px-4 py-3.5 text-xs sm:text-sm transition-all shadow-inner">
                                     <p class="text-[9px] mt-1 <?php echo $can_edit_username ? 'text-black/40 dark:text-white/40' : 'text-orange-500 font-bold'; ?> uppercase tracking-widest px-1">
                                         <?php echo $username_msg; ?>
                                     </p>
@@ -515,7 +386,7 @@ if ($notif_query) {
                                 <label class="text-[10px] font-bold uppercase tracking-widest text-black/50 dark:text-white/50 px-1 flex items-center gap-2">
                                     <i class='bx bx-phone'></i> Phone Number
                                 </label>
-                                <input type="text" id="phoneInput" value="<?php echo htmlspecialchars($phone); ?>" placeholder="+63 9XX XXX XXXX" class="w-full bg-black/[0.03] dark:bg-white/[0.02] border border-black/10 dark:border-white/10 rounded-xl px-4 py-3.5 text-xs sm:text-sm text-black dark:text-white focus:outline-none focus:border-accent dark:focus:border-accent focus:bg-white dark:focus:bg-black/20 transition-all shadow-inner">
+                                <input type="text" id="phoneInput" value="<?php echo htmlspecialchars($phone); ?>" placeholder="+63 9XX XXX XXXX" class="w-full bg-black/[0.03] dark:bg-white/[0.02] border border-black/10 dark:border-white/10 rounded-xl px-4 py-3.5 text-xs sm:text-sm text-black dark:text-white focus:outline-none focus:border-accent dark:focus:border-accent focus:bg-[#FFFCF5] dark:focus:bg-black/20 transition-all shadow-inner">
                             </div>
                         </div>
 
@@ -528,7 +399,7 @@ if ($notif_query) {
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="darkModeToggle" class="sr-only peer">
-                                    <div class="w-12 h-6 bg-black/20 peer-focus:outline-none rounded-full peer dark:bg-white/10 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                                    <div class="w-12 h-6 bg-black/20 peer-focus:outline-none rounded-full peer dark:bg-white/10 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#FFFCF5] after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                                 </label>
                             </div>
                         </div>
@@ -561,7 +432,7 @@ if ($notif_query) {
         <img id="lightboxImage" src="" alt="Zoomed Profile" class="max-w-[90%] max-h-[90%] object-contain rounded-2xl shadow-2xl scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
     </div>
 
-    <div id="toastNotification" class="fixed bottom-10 right-10 z-[200] transform translate-y-20 opacity-0 transition-all duration-300 bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 shadow-2xl rounded-2xl p-4 flex items-center gap-3">
+    <div id="toastNotification" class="fixed bottom-10 right-10 z-[200] transform translate-y-20 opacity-0 transition-all duration-300 bg-[#FFFCF5] dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 shadow-2xl rounded-2xl p-4 flex items-center gap-3">
         <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-500 shrink-0">
             <i class='bx bx-check text-2xl'></i>
         </div>
@@ -875,5 +746,6 @@ if ($notif_query) {
             }
         });
     </script>
+    <?php include __DIR__ . '/partials/portal_scripts.php'; ?>
 </body>
 </html>

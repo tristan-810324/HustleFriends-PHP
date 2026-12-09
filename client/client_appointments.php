@@ -595,7 +595,7 @@ $notif_bell_query->close();
                 <div class="glass-panel rounded-2xl md:rounded-[2.5rem] p-5 sm:p-6 md:p-8 flex flex-col h-auto xl:h-full order-1 xl:order-2">
                     <div class="flex items-center justify-between mb-4 md:mb-6 shrink-0">
                         <h3 class="font-display text-xl md:text-2xl uppercase tracking-wide text-black dark:text-white">My Bookings</h3>
-                        <a href="history.php" class="text-[8px] md:text-[9px] uppercase tracking-[0.2em] text-accent hover:underline font-bold">View All</a>
+                        <a href="client_bookinghistory.php" class="text-[8px] md:text-[9px] uppercase tracking-[0.2em] text-accent hover:underline font-bold">View All</a>
                     </div>
 
                     <div class="flex flex-row xl:flex-col overflow-x-auto xl:overflow-y-auto gap-4 pb-2 xl:pb-0 snap-x snap-mandatory hide-scroll-mobile custom-scrollbar md:pr-2">

@@ -21,7 +21,7 @@ $notif_unread = (int) ($unread_count ?? 0);
         <div class="flex items-center justify-between gap-3 border-b border-black/[0.06] px-5 py-4 dark:border-white/10">
             <div>
                 <h4 class="font-display text-xl uppercase tracking-wide text-black dark:text-white">Notifications</h4>
-                <p class="text-[11px] text-black/45 dark:text-white/40">Updates about your bookings and membership</p>
+                <p class="text-[11px] text-black/45 dark:text-white/40"><?php echo htmlspecialchars($notif_subtitle ?? 'Updates about your bookings and membership'); ?></p>
             </div>
             <span id="dropdownCountBadge"
                   class="shrink-0 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-accent"><?php echo $notif_unread; ?> New</span>
