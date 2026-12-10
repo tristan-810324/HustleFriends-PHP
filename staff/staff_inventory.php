@@ -81,6 +81,7 @@ $result = $conn->query($sql);
 <html lang="en" class="h-full">
 
 <head>
+    <link rel="icon" type="image/png" href="../public/assets/img/favicon.png" />
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title><?php echo $page_title; ?></title>

@@ -143,6 +143,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'export_word') {
 
     echo "<html>";
     echo "<head>
+    <link rel='icon' type='image/png' href='../public/assets/img/favicon.png' />
             <meta http-equiv='Content-Type' content='text/html; charset=utf-8'>
             <style>
                 body { font-family: 'Arial', sans-serif; color: #333; line-height: 1.6; }
@@ -290,6 +291,7 @@ if ($notif_query) {
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
+    <link rel='icon' type='image/png' href='../public/assets/img/favicon.png' />
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title><?php echo $page_title; ?></title>

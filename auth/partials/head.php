@@ -2,6 +2,7 @@
 // Shared <head> for every auth page. Expects $page_title.
 ?>
 <head>
+    <link rel="icon" type="image/png" href="../../public/assets/img/favicon.png" />
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
     <meta name="color-scheme" content="light dark" />
